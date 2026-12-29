@@ -14,24 +14,25 @@ button:active{transform:scale(0.96)}
 .card{background:rgba(255,255,255,0.94);padding:14px;border-radius:18px;margin-top:10px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
 .top{background:linear-gradient(135deg,#0099FF,#0066CC);color:#fff;padding:14px;border-radius:18px;text-align:center}
 .badge{background:#fff;color:#0066CC;padding:5px 12px;border-radius:20px;display:inline-block;font-size:12px;margin:3px;font-weight:bold}
-#sceneWrap{position:relative;height:400px;border-radius:20px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 25px rgba(0,0,0,0.2);background:#87CEEB}
+#sceneWrap{position:relative;height:560px;border-radius:20px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 25px rgba(0,0,0,0.2);background:#87CEEB}
 #gameCanvas{width:100%;height:100%;display:block;touch-action:none;background:#87CEEB}
-.speech{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;padding:10px 18px;border-radius:18px;font-weight:bold;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:5;white-space:nowrap;text-align:center;max-width:92%}
-.exclaim{position:absolute;left:50%;top:70px;transform:translateX(-50%);font-size:64px;z-index:6;display:none;animation:pop 0.4s ease-out infinite alternate}
+.speech{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fff;padding:10px 18px;border-radius:18px;font-weight:bold;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:5;white-space:nowrap;text-align:center;max-width:94%}
+.exclaim{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-size:64px;z-index:6;display:none;animation:pop 0.4s ease-out infinite alternate}
 @keyframes pop{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.25)}}
-.progressWrap{background:#ddd;height:26px;border-radius:20px;overflow:hidden;margin:8px 0;border:2px solid #fff;position:relative}
+.overlayPanel{position:absolute;left:8px;right:8px;bottom:8px;z-index:10;background:rgba(255,255,255,0.94);border-radius:18px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,0.25);backdrop-filter:blur(4px)}
+.overlayPanel h3{margin:0;text-align:center;font-size:16px}
+.progressWrap{background:#ddd;height:24px;border-radius:20px;overflow:hidden;margin:7px 0;border:2px solid #fff;position:relative}
 .progressFill{height:100%;width:0%;border-radius:20px;transition:width 0.08s linear}
-.safeBarWrap{background:#333;height:34px;border-radius:16px;position:relative;overflow:hidden;margin:10px 0;border:3px solid #fff}
-.safeZone{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#00C853,#00FF88);opacity:0.95}
-.dangerZone{position:absolute;top:0;bottom:0;background:#FF4444;opacity:0.7}
+.safeBarWrap{background:#333;height:32px;border-radius:16px;position:relative;overflow:hidden;margin:8px 0;border:3px solid #fff}
+.safeZone{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#00C853,#00FF88)}
+.dangerZone{position:absolute;top:0;bottom:0;background:#FF4444;opacity:0.75}
 .needle{position:absolute;top:-2px;bottom:-2px;width:8px;background:#FFD700;border:2px solid #000;border-radius:6px;z-index:3;box-shadow:0 0 10px #FFD700}
-.bigBtn{width:100%;padding:18px;font-size:19px;color:#fff;margin-top:8px}
-.tapBtn{width:100%;padding:22px;font-size:22px;background:linear-gradient(135deg,#FF4500,#FF8C00);color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+.bigBtn{width:100%;padding:17px;font-size:19px;color:#fff;margin-top:6px}
+.tapBtn{width:100%;padding:20px;font-size:21px;background:linear-gradient(135deg,#FF4500,#FF8C00);color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
 .fishCard{background:#E6F7FF;padding:12px;border-radius:14px;margin:8px 0;border:2px solid #B0E0E6;display:flex;justify-content:space-between;align-items:center}
 .log{background:#fff;padding:10px;border-radius:12px;font-size:12px;max-height:110px;overflow:auto;border:2px solid #87CEEB}
 .hidden{display:none}
 #catchOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:99;display:none;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:20px}
-#debugBox{font-size:11px;color:#666;text-align:center}
 </style>
 </head>
 <body>
@@ -39,7 +40,7 @@ button:active{transform:scale(0.96)}
 <div id="catchOverlay">
 <div style="font-size:90px" id="catchEmoji">🐟</div>
 <h2 style="font-size:30px;margin:8px" id="catchTitle">DAPAT IKAN!</h2>
-<p id="catchDetail" style="font-size:17px;line-height:1.6">Ikan Kerapu<br>2.5 kg<br>Harga Jual: RM45</p>
+<p id="catchDetail" style="font-size:17px;line-height:1.6"></p>
 <div style="display:flex;gap:10px;width:100%;max-width:360px">
 <button onclick="jualIkanTerus()" style="background:#00C853;color:#fff;flex:1;padding:16px">💰 JUAL TERUS</button>
 <button onclick="simpanIkan()" style="background:#0099FF;color:#fff;flex:1;padding:16px">🎒 SIMPAN</button>
@@ -51,7 +52,7 @@ button:active{transform:scale(0.96)}
 
 <div class="top" style="margin-top:10px">
 <div style="font-size:26px;font-weight:bold">🪙 RM <span id="coin">50</span></div>
-<div><span class="badge" id="levelBadge">⭐ LEVEL 1 - Pemancing Baru</span> <span class="badge">🐟 Ikan Dapat: <span id="totalIkan">0</span></span></div>
+<div><span class="badge" id="levelBadge">⭐ LEVEL 1 - Pemancing Baru</span> <span class="badge">🐟 Ikan: <span id="totalIkan">0</span></span></div>
 <div class="progressWrap" style="background:rgba(255,255,255,0.3)"><div id="xpFill" class="progressFill" style="background:linear-gradient(90deg,#FFD700,#FFA500);width:0%"></div></div>
 <div style="font-size:12px">XP: <span id="xpText">0 / 100</span> | Joran: <b id="rodName">Joran Buluh</b></div>
 </div>
@@ -61,68 +62,66 @@ button:active{transform:scale(0.96)}
 <div class="speech" id="speech">Tekan PASANG UMPAN dulu 🎣</div>
 <div class="exclaim" id="exclaim">❗</div>
 <canvas id="gameCanvas"></canvas>
-</div>
-<div id="debugBox">Kalau 3D tak keluar, buka guna link GitHub Pages, jangan buka dari Files.</div>
-</div>
 
-<div class="card" style="border:2px solid #0099FF">
-<h3 style="margin:0;text-align:center" id="stageTitle">TAHAP 1: PASANG UMPAN</h3>
+<!-- ACTION OVERLAY ATAS 3D -->
+<div class="overlayPanel">
+<h3 id="stageTitle">TAHAP 1: PASANG UMPAN</h3>
 
 <div id="stageUmpan">
-<p style="font-size:13px;text-align:center">Tekan pasang umpan, tunggu progress bar penuh.</p>
 <div class="progressWrap"><div id="umpanFill" class="progressFill" style="background:linear-gradient(90deg,#FF8C00,#FFD700)"></div></div>
-<div style="text-align:center;font-weight:bold"><span id="umpanPct">0</span>%</div>
+<div style="text-align:center;font-weight:bold;font-size:13px"><span id="umpanPct">0</span>% Pasang Umpan</div>
 <button id="btnUmpan" class="bigBtn" onclick="pasangUmpan()" style="background:linear-gradient(135deg,#FF8C00,#FF4500)">🪱 PASANG UMPAN</button>
 </div>
 
 <div id="stageBaling" class="hidden">
-<p style="font-size:13px;text-align:center">Power bar naik turun. <b>Tekan BALING</b> masa power tinggi!</p>
+<div style="font-size:13px;text-align:center">Tekan <b>BALING</b> masa power tinggi!</div>
 <div class="progressWrap"><div id="powerFill" class="progressFill" style="background:linear-gradient(90deg,#00C853,#FFD700,#FF0000)"></div></div>
 <div style="text-align:center;font-weight:bold">POWER: <span id="powerPct">0</span>% <span id="powerLabel"></span></div>
 <button class="bigBtn" onclick="balingJoran()" style="background:linear-gradient(135deg,#0099FF,#0066CC)">🎣 BALING JORAN!</button>
 </div>
 
 <div id="stageTunggu" class="hidden">
-<p style="font-size:14px;text-align:center">Pelampung dah dalam air... Tunggu ikan makan.<br><b>Kalau nampak ❗, cepat tekan TARIK!</b></p>
-<div style="text-align:center;font-size:40px">🌊 🛟 🌊</div>
-<button id="btnTarikAwal" class="bigBtn hidden" onclick="mulaTarik()" style="background:linear-gradient(135deg,#FF0000,#FF4500);font-size:22px">❗ IKAN MAKAN! TARIK SEKARANG!</button>
-<div id="tungguText" style="text-align:center;color:#888">Tunggu...</div>
+<div style="text-align:center;font-size:14px" id="tungguText">Tunggu ikan makan... 👀</div>
+<div style="text-align:center;font-size:30px">🌊 🛟 🌊</div>
+<button id="btnTarikAwal" class="bigBtn hidden" onclick="mulaTarik()" style="background:linear-gradient(135deg,#FF0000,#FF4500);font-size:21px">❗ IKAN MAKAN! TARIK SEKARANG!</button>
 </div>
 
 <div id="stageTarik" class="hidden">
-<p style="font-size:13px;text-align:center;margin:4px"><b>TEKAN-TEKAN LAJU!</b> Jaga jarum kuning dalam <span style="color:#00C853;font-weight:bold">SAFE SPOT HIJAU</span>.</p>
-<div style="font-size:13px">🎣 Meter Ikan Naik <span style="float:right" id="catchPct">0%</span></div>
-<div class="progressWrap"><div id="catchFill" class="progressFill" style="background:linear-gradient(90deg,#00C853,#00FF88)"></div></div>
-<div class="safeBarWrap" id="safeBar">
+<div style="font-size:13px">🎣 Meter Ikan <span style="float:right" id="catchPct">0%</span></div>
+<div class="progressWrap" style="height:20px"><div id="catchFill" class="progressFill" style="background:linear-gradient(90deg,#00C853,#00FF88)"></div></div>
+<div class="safeBarWrap">
 <div class="dangerZone" style="left:0;width:28%"></div>
 <div class="safeZone" id="safeZone" style="left:28%;width:44%"></div>
 <div class="dangerZone" style="right:0;width:28%"></div>
 <div class="needle" id="needle" style="left:50%"></div>
 </div>
-<div style="display:flex;justify-content:space-between;font-size:12px"><span>🔴 PUTUS</span><span style="color:#00C853;font-weight:bold">🟢 SAFE</span><span>🔴 PUTUS</span></div>
+<div style="display:flex;justify-content:space-between;font-size:11px"><span>🔴 PUTUS</span><span style="color:#00C853;font-weight:bold">🟢 SAFE SPOT</span><span>🔴 PUTUS</span></div>
 <button id="tapBtn" class="tapBtn" onpointerdown="tapTarik(event)">👆 TEKAN! TEKAN! TEKAN!</button>
-<div style="text-align:center;font-size:13px;margin-top:6px">Nyawa Tali: <b id="taliNyawa">100%</b></div>
-<div class="progressWrap"><div id="taliFill" class="progressFill" style="background:#FF1493;width:100%"></div></div>
+<div style="font-size:12px;margin-top:5px">Nyawa Tali: <b id="taliNyawa">100%</b></div>
+<div class="progressWrap" style="height:14px;margin:3px 0"><div id="taliFill" class="progressFill" style="background:#FF1493;width:100%"></div></div>
+</div>
+
+</div>
 </div>
 </div>
 
 <div class="card" style="border:2px solid #00C853">
-<h3 style="margin:0">🎒 Beg Ikan Awak <span style="float:right;font-size:13px">Total Nilai: RM<span id="begNilai">0</span></span></h3>
-<div id="begList"><p style="color:#888">Beg kosong. Pergi mancing dulu!</p></div>
+<h3 style="margin:0">🎒 Beg Ikan <span style="float:right;font-size:13px">Nilai: RM<span id="begNilai">0</span></span></h3>
+<div id="begList"><p style="color:#888">Beg kosong.</p></div>
 <button onclick="jualSemua()" style="background:#00C853;color:#fff;width:100%;padding:16px;font-size:17px">💰 JUAL SEMUA IKAN</button>
 </div>
 
 <div class="card" style="border:2px solid #FFA500">
-<h3 style="margin:0">🎣 Kedai Joran - Upgrade</h3>
+<h3 style="margin:0">🎣 Kedai Joran</h3>
 <div id="rodList"></div>
 </div>
 
 <div class="card">
-<h3 style="margin:0">🐟 Ikan Yang Boleh Dapat</h3>
-<div id="fishGuide" style="font-size:13px;line-height:1.9;margin-top:6px"></div>
+<h3 style="margin:0">🐟 Ikan Boleh Dapat</h3>
+<div id="fishGuide" style="font-size:13px;line-height:1.9"></div>
 </div>
 
-<div class="card"><h3 style="margin:0">📜 Log Mancing</h3><div class="log" id="log"></div></div>
+<div class="card"><h3 style="margin:0">📜 Log</h3><div class="log" id="log"></div></div>
 
 <script>
 let coin=50,xp=0,totalIkan=0,begIkan=[];
@@ -132,10 +131,10 @@ let castDistance=0,waitTimer=null;
 let catchMeter=0,needlePos=50,needleVel=0,taliNyawa=100,safeLeft=28,safeWidth=44,tarikInterval=null;
 let ikanSemasa=null;
 let rods=[
- {id:'buluh',nama:'Joran Buluh',emoji:'🎋',harga:0,power:1,safe:44,desc:'Joran mula-mula'},
- {id:'fiber',nama:'Joran Fiber',emoji:'🎣',harga:150,power:1.2,safe:52,desc:'Safe spot lagi besar'},
- {id:'carbon',nama:'Joran Carbon Pro',emoji:'🏆',harga:400,power:1.5,safe:60,desc:'Safe besar, ikan rare senang'},
- {id:'emas',nama:'Joran Emas Legend',emoji:'👑',harga:1000,power:2,safe:70,desc:'Paling senang tarik ikan besar!'}
+ {id:'buluh',nama:'Joran Buluh',emoji:'🎋',harga:0,safe:44,desc:'Joran mula-mula'},
+ {id:'fiber',nama:'Joran Fiber',emoji:'🎣',harga:150,safe:52,desc:'Safe spot lagi besar'},
+ {id:'carbon',nama:'Joran Carbon Pro',emoji:'🏆',harga:400,safe:60,desc:'Safe besar'},
+ {id:'emas',nama:'Joran Emas Legend',emoji:'👑',harga:1000,safe:70,desc:'Paling senang'}
 ];
 let rodId='buluh';
 let fishTypes=[
@@ -180,14 +179,13 @@ let clock=new THREE.Clock();
 
 function init3D(){
   try{
-    if(typeof THREE==='undefined'){document.getElementById('debugBox').innerText='Three.js tak load. Check internet, refresh.';return;}
     let wrap=document.getElementById('sceneWrap');
     let canvas=document.getElementById('gameCanvas');
     scene=new THREE.Scene();
     scene.background=new THREE.Color(0x87CEEB);
     camera=new THREE.PerspectiveCamera(50,wrap.clientWidth/wrap.clientHeight,0.1,100);
-    camera.position.set(0,3.2,7.5);camera.lookAt(0,1,0);
-    renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false});
+    camera.position.set(0,3.4,7.8);camera.lookAt(0,0.9,0);
+    renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
     renderer.setSize(wrap.clientWidth,wrap.clientHeight);
     renderer.setClearColor(0x87CEEB,1);
@@ -195,27 +193,20 @@ function init3D(){
     scene.add(new THREE.AmbientLight(0xffffff,0.85));
     let sun=new THREE.DirectionalLight(0xffffff,0.95);
     sun.position.set(5,8,5);sun.castShadow=true;scene.add(sun);
-
     let waterGeo=new THREE.PlaneGeometry(30,18,20,14);
     water=new THREE.Mesh(waterGeo,new THREE.MeshStandardMaterial({color:0x0099DD,transparent:true,opacity:0.92,roughness:0.3}));
     water.rotation.x=-Math.PI/2;water.position.set(0,0,-3);water.receiveShadow=true;scene.add(water);
     water.userData.original=waterGeo.attributes.position.array.slice();
-
     let sand=new THREE.Mesh(new THREE.PlaneGeometry(30,5),new THREE.MeshStandardMaterial({color:0xF4E4BC}));
     sand.rotation.x=-Math.PI/2;sand.position.set(0,0.02,4.2);sand.receiveShadow=true;scene.add(sand);
-
     let woodMat=new THREE.MeshStandardMaterial({color:0x8B5A2B});
     for(let i=0;i<6;i++){
       let plank=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.12,0.55),woodMat);
-      plank.position.set(0,0.28,3.4-i*0.58);plank.castShadow=true;plank.receiveShadow=true;scene.add(plank);
+      plank.position.set(0,0.28,3.4-i*0.58);plank.castShadow=true;scene.add(plank);
     }
-    [[-1,3.2],[1,3.2],[-1,0.8],[1,0.8]].forEach(function(p){
-      let post=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.7),woodMat);
-      post.position.set(p[0],0,p[1]);scene.add(post);
-    });
     [-3.8,3.9].forEach(function(x){
       let trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.18,2.6),new THREE.MeshStandardMaterial({color:0x8B4513}));
-      trunk.position.set(x,1.3,3.6);trunk.rotation.z=x>0?-0.18:0.18;trunk.castShadow=true;scene.add(trunk);
+      trunk.position.set(x,1.3,3.6);trunk.rotation.z=x>0?-0.18:0.18;scene.add(trunk);
       for(let i=0;i<6;i++){
         let leaf=new THREE.Mesh(new THREE.ConeGeometry(0.18,1.5,8),new THREE.MeshStandardMaterial({color:0x228B22}));
         leaf.position.set(x+Math.cos(i)*0.55,2.85,3.6+Math.sin(i)*0.35);
@@ -224,11 +215,10 @@ function init3D(){
     });
     boat=new THREE.Group();
     let hull=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.45,0.75),new THREE.MeshStandardMaterial({color:0xFF6347}));
-    hull.castShadow=true;boat.add(hull);
+    boat.add(hull);
     let hullTop=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.12,0.6),new THREE.MeshStandardMaterial({color:0xFFFFFF}));
     hullTop.position.y=0.28;boat.add(hullTop);
     boat.position.set(-3.4,0.22,-1.8);boat.rotation.y=0.5;scene.add(boat);
-
     let sunMesh=new THREE.Mesh(new THREE.SphereGeometry(0.55,20,20),new THREE.MeshBasicMaterial({color:0xFFD700}));
     sunMesh.position.set(4.2,4.6,-6);scene.add(sunMesh);
     for(let i=0;i<5;i++){
@@ -242,59 +232,40 @@ function init3D(){
       cloud.userData.speed=0.12+Math.random()*0.12;
       scene.add(cloud);clouds3D.push(cloud);
     }
-
     let person=new THREE.Group();
     let bodyP=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.34,0.85,18),new THREE.MeshStandardMaterial({color:0xFF8C00}));
-    bodyP.position.y=0.85;bodyP.castShadow=true;person.add(bodyP);
+    bodyP.position.y=0.85;person.add(bodyP);
     let headP=new THREE.Mesh(new THREE.SphereGeometry(0.32,24,24),new THREE.MeshStandardMaterial({color:0xFFD1A9}));
-    headP.position.y=1.62;headP.castShadow=true;person.add(headP);
+    headP.position.y=1.62;person.add(headP);
     let hat=new THREE.Mesh(new THREE.CylinderGeometry(0.48,0.52,0.1,24),new THREE.MeshStandardMaterial({color:0xF4E4BC}));
     hat.position.y=1.88;person.add(hat);
-    let hatTop=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.32,0.24,20),new THREE.MeshStandardMaterial({color:0xE8D5A3}));
-    hatTop.position.y=2.0;person.add(hatTop);
-    person.position.set(0,0.34,2.55);
-    scene.add(person);window.personGroup=person;
-
+    person.position.set(0,0.34,2.55);scene.add(person);window.personGroup=person;
     rodGroup=new THREE.Group();
-    let rodMat=new THREE.MeshStandardMaterial({color:0x5C3317});
-    let rod=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.045,3.4,12),rodMat);
-    rod.position.y=1.7;rod.castShadow=true;rodGroup.add(rod);
-    let reel=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.1,20),new THREE.MeshStandardMaterial({color:0x333333,metalness:0.6}));
-    reel.rotation.z=Math.PI/2;reel.position.set(0.14,0.45,0);rodGroup.add(reel);
+    let rod=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.045,3.4,12),new THREE.MeshStandardMaterial({color:0x5C3317}));
+    rod.position.y=1.7;rodGroup.add(rod);
     rodTip=new THREE.Object3D();rodTip.position.y=3.4;rodGroup.add(rodTip);
     rodGroup.position.set(0.32,1.05,2.35);
     rodGroup.rotation.x=-0.95;rodGroup.rotation.z=-0.18;
     scene.add(rodGroup);
-
     bobber=new THREE.Group();
     let bobTop=new THREE.Mesh(new THREE.SphereGeometry(0.14,18,18),new THREE.MeshStandardMaterial({color:0xFF0000}));
     bobTop.scale.y=0.75;bobTop.position.y=0.06;bobber.add(bobTop);
     let bobBot=new THREE.Mesh(new THREE.SphereGeometry(0.14,18,18),new THREE.MeshStandardMaterial({color:0xFFFFFF}));
     bobBot.scale.y=0.75;bobBot.position.y=-0.07;bobber.add(bobBot);
-    bobber.position.set(0.45,1.85,1.55);
-    scene.add(bobber);
-
-    let lineGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
-    line=new THREE.Line(lineGeo,new THREE.LineBasicMaterial({color:0xffffff}));
+    bobber.position.set(0.45,1.85,1.55);scene.add(bobber);
+    line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xffffff}));
     scene.add(line);
-
-    fish3D=buildFish3D(0x4682B4);
-    fish3D.position.set(0,-0.6,-1.5);fish3D.visible=false;scene.add(fish3D);
-    document.getElementById('debugBox').innerText='3D dah load ✅';
+    fish3D=buildFish3D(0x4682B4);fish3D.visible=false;scene.add(fish3D);
     animate();
-  }catch(e){
-    document.getElementById('debugBox').innerText='Error 3D: '+e.message;
-  }
+  }catch(e){console.log(e);}
 }
 function buildFish3D(color){
   let g=new THREE.Group();
   let mat=new THREE.MeshStandardMaterial({color:color,roughness:0.4,metalness:0.25});
   let bodyF=new THREE.Mesh(new THREE.SphereGeometry(0.42,24,20),mat);
-  bodyF.scale.set(1.65,0.78,0.55);bodyF.castShadow=true;g.add(bodyF);
+  bodyF.scale.set(1.65,0.78,0.55);g.add(bodyF);
   let tailF=new THREE.Mesh(new THREE.ConeGeometry(0.32,0.55,4),mat);
   tailF.rotation.z=Math.PI/2;tailF.scale.z=0.28;tailF.position.x=-0.82;g.add(tailF);
-  let fin=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.38,4),mat);
-  fin.scale.z=0.25;fin.position.set(0,0.36,0);g.add(fin);
   let eye=new THREE.Mesh(new THREE.SphereGeometry(0.07,14,14),new THREE.MeshStandardMaterial({color:0x111111}));
   eye.position.set(0.48,0.12,0.2);g.add(eye);
   let eye2=eye.clone();eye2.position.z=-0.2;g.add(eye2);
@@ -304,90 +275,72 @@ function animate(){
   requestAnimationFrame(animate);
   let t=clock.getElapsedTime();
   if(water){
-    let pos=water.geometry.attributes.position;
-    let orig=water.userData.original;
+    let pos=water.geometry.attributes.position;let orig=water.userData.original;
     for(let i=0;i<pos.count;i++){
       let x=orig[i*3],y=orig[i*3+1];
       pos.setZ(i,Math.sin(x*0.9+t*2.2)*0.07+Math.cos(y*1.1+t*1.7)*0.06);
     }
-    pos.needsUpdate=true;
-    water.geometry.computeVertexNormals();
+    pos.needsUpdate=true;water.geometry.computeVertexNormals();
   }
   clouds3D.forEach(function(c){c.position.x+=c.userData.speed*0.016;if(c.position.x>8)c.position.x=-8;});
   if(boat){boat.position.y=0.22+Math.sin(t*1.8)*0.06;boat.rotation.z=Math.sin(t*1.5)*0.05;}
-  if(window.personGroup){window.personGroup.position.y=0.34+Math.sin(t*2)*0.02;}
   if(rodGroup){
-    if(stage=='umpan') rodGroup.rotation.x=-0.55+Math.sin(t*3)*0.08;
-    else if(stage=='baling') rodGroup.rotation.x=-0.95+Math.sin(t*7)*0.16;
-    else if(stage=='tunggu') rodGroup.rotation.x=-0.95+Math.sin(t*1.6)*0.035;
-    else if(stage=='ikanMakan') rodGroup.rotation.x=-0.82+Math.sin(t*16)*0.13;
+    if(stage=='umpan')rodGroup.rotation.x=-0.55+Math.sin(t*3)*0.08;
+    else if(stage=='baling')rodGroup.rotation.x=-0.95+Math.sin(t*7)*0.16;
+    else if(stage=='tunggu')rodGroup.rotation.x=-0.95+Math.sin(t*1.6)*0.035;
+    else if(stage=='ikanMakan')rodGroup.rotation.x=-0.82+Math.sin(t*16)*0.13;
     else if(stage=='tarik'){rodGroup.rotation.x=-0.68+Math.sin(t*11)*0.17;rodGroup.rotation.z=-0.18+Math.sin(t*9)*0.09;}
   }
   if(bobber){
     if(isCasting){
-      castAnim+=0.022;
-      let p=Math.min(castAnim,1);
+      castAnim+=0.022;let p=Math.min(castAnim,1);
       let start=new THREE.Vector3(0.4,2.4,1.2);
       bobber.position.lerpVectors(start,bobberTarget,p);
       bobber.position.y+=Math.sin(p*Math.PI)*1.7*(1-p*0.35);
       if(p>=1){isCasting=false;startWaiting();}
     }else if(stage=='tunggu'){
-      bobber.position.copy(bobberTarget);
-      bobber.position.y=0.16+Math.sin(t*2.6)*0.07;
-      bobber.rotation.x=Math.sin(t*2.2)*0.25;
+      bobber.position.copy(bobberTarget);bobber.position.y=0.16+Math.sin(t*2.6)*0.07;
     }else if(stage=='ikanMakan'){
-      bobber.position.copy(bobberTarget);
-      bobber.position.y=0.02+Math.sin(t*15)*0.12;
-      bobber.position.x=bobberTarget.x+Math.sin(t*13)*0.12;
+      bobber.position.copy(bobberTarget);bobber.position.y=0.02+Math.sin(t*15)*0.12;bobber.position.x=bobberTarget.x+Math.sin(t*13)*0.12;
     }else if(stage=='tarik'){
       let pull=catchMeter/100;
       bobber.position.lerpVectors(bobberTarget,new THREE.Vector3(0,0.35,2.1),pull*0.82);
       bobber.position.y+=Math.abs(Math.sin(t*9))*0.16;
-      bobber.position.x+=Math.sin(t*8)*0.08;
-      if(fish3D && catchMeter>45){
-        fish3D.visible=true;
-        fish3D.position.copy(bobber.position);
+      if(fish3D&&catchMeter>45){
+        fish3D.visible=true;fish3D.position.copy(bobber.position);
         fish3D.position.y=0.12+Math.abs(Math.sin(t*7))*0.42;
-        fish3D.rotation.z=Math.sin(t*10)*0.55;
-        fish3D.rotation.y=Math.sin(t*6)*0.7;
+        fish3D.rotation.z=Math.sin(t*10)*0.55;fish3D.rotation.y=Math.sin(t*6)*0.7;
       }
     }else{
       bobber.position.set(0.45,1.85+Math.sin(t*2)*0.05,1.55);
     }
   }
-  if(line && rodTip && bobber){
-    let tipPos=new THREE.Vector3();
-    rodTip.getWorldPosition(tipPos);
+  if(line&&rodTip&&bobber){
+    let tipPos=new THREE.Vector3();rodTip.getWorldPosition(tipPos);
     let mid=tipPos.clone().lerp(bobber.position,0.5);mid.y-=0.35;
     let curve=new THREE.QuadraticBezierCurve3(tipPos,mid,bobber.position.clone());
     line.geometry.setFromPoints(curve.getPoints(24));
   }
-  if(renderer&&scene&&camera)renderer.render(scene,camera);
+  if(renderer)renderer.render(scene,camera);
 }
-
 function pasangUmpan(){
   if(stage!='umpan')return;
-  let btn=document.getElementById('btnUmpan');btn.disabled=true;btn.innerText='🪱 TENGAH PASANG UMPAN...';
-  setSpeech('Pasang umpan cacing... 🪱');
+  let btn=document.getElementById('btnUmpan');btn.disabled=true;btn.innerText='🪱 TENGAH PASANG...';
+  setSpeech('Pasang umpan... 🪱');
   let pct=0;
   let int=setInterval(function(){
     pct+=2.5;
     document.getElementById('umpanFill').style.width=pct+'%';
     document.getElementById('umpanPct').innerText=Math.round(pct);
     if(pct>=100){
-      clearInterval(int);
-      btn.disabled=false;btn.innerText='🪱 PASANG UMPAN';
-      document.getElementById('umpanFill').style.width='0%';
-      document.getElementById('umpanPct').innerText='0';
-      setSpeech('Umpan siap! Baling joran! 🎣');
-      addLog('🪱 Umpan siap dipasang');
-      mulaBaling();
+      clearInterval(int);btn.disabled=false;btn.innerText='🪱 PASANG UMPAN';
+      document.getElementById('umpanFill').style.width='0%';document.getElementById('umpanPct').innerText='0';
+      setSpeech('Umpan siap! Baling! 🎣');addLog('🪱 Umpan siap');mulaBaling();
     }
   },70);
 }
 function mulaBaling(){
-  setStage('baling');
-  power=0;powerDir=1;
+  setStage('baling');power=0;powerDir=1;
   if(powerInterval)clearInterval(powerInterval);
   powerInterval=setInterval(function(){
     power+=powerDir*2.6;
@@ -395,25 +348,23 @@ function mulaBaling(){
     if(power<=0){power=0;powerDir=1;}
     document.getElementById('powerFill').style.width=power+'%';
     document.getElementById('powerPct').innerText=Math.round(power);
-    document.getElementById('powerLabel').innerText=power>82?'🔥 JAUH! IKAN RARE!':power>55?'👍 SEDANG':'🐟 DEKAT';
+    document.getElementById('powerLabel').innerText=power>82?'🔥 JAUH!':power>55?'👍 SEDANG':'🐟 DEKAT';
   },35);
 }
 function balingJoran(){
   if(stage!='baling')return;
-  clearInterval(powerInterval);
-  castDistance=power;
+  clearInterval(powerInterval);castDistance=power;
   let jauh=1.2+(power/100)*4.6;
   bobberTarget.set((Math.random()-0.5)*1.6,0.16,2.1-jauh);
-  isCasting=true;castAnim=0;
-  setStage('tunggu');
+  isCasting=true;castAnim=0;setStage('tunggu');
   document.getElementById('btnTarikAwal').classList.add('hidden');
   document.getElementById('tungguText').innerText='Pelampung terbang... splash! 🌊';
   document.getElementById('exclaim').style.display='none';
-  setSpeech('Baling! Power '+Math.round(power)+'% 🎣💦');
-  addLog('🎣 Baling joran power '+Math.round(power)+'%');
+  setSpeech('Baling! Power '+Math.round(power)+'% 🎣');
+  addLog('🎣 Baling power '+Math.round(power)+'%');
 }
 function startWaiting(){
-  document.getElementById('tungguText').innerText='Tunggu... ikan tengah tengok umpan... 👀';
+  document.getElementById('tungguText').innerText='Tunggu ikan makan... 👀';
   setSpeech('Tunggu ikan makan... 🌊');
   let waitMs=2200+Math.random()*4200-(castDistance*14);
   if(waitMs<1400)waitMs=1400;
@@ -423,26 +374,19 @@ function startWaiting(){
     setStage('ikanMakan');
     document.getElementById('exclaim').style.display='block';
     document.getElementById('btnTarikAwal').classList.remove('hidden');
-    document.getElementById('tungguText').innerText='IKAN MAKAN UMPAN! CEPAT TARIK!';
+    document.getElementById('tungguText').innerText='IKAN MAKAN! CEPAT TARIK!';
     setSpeech('❗ IKAN MAKAN! TARIK!');
-    addLog('❗ Ikan makan umpan!');
     waitTimer=setTimeout(function(){
       if(stage=='ikanMakan'){
         document.getElementById('exclaim').style.display='none';
-        setSpeech('Alamak ikan lari... 😢 Cuba lagi');
-        addLog('😢 Ikan lari sebab lambat tarik');
-        resetToUmpan();
+        setSpeech('Ikan lari... 😢');resetToUmpan();
       }
     },3500);
   },waitMs);
 }
 function pilihIkan(){
-  let bonus=castDistance/100;
-  let pool=[];
-  fishTypes.forEach(function(f,i){
-    let w=f.rare*(1+bonus*i*0.85);
-    pool.push({fish:f,weight:w});
-  });
+  let bonus=castDistance/100;let pool=[];
+  fishTypes.forEach(function(f,i){pool.push({fish:f,weight:f.rare*(1+bonus*i*0.85)});});
   let total=pool.reduce(function(s,p){return s+p.weight;},0);
   let r=Math.random()*total;
   for(let p of pool){r-=p.weight;if(r<=0)return p.fish;}
@@ -450,21 +394,16 @@ function pilihIkan(){
 }
 function mulaTarik(){
   if(stage!='ikanMakan')return;
-  clearTimeout(waitTimer);
-  document.getElementById('exclaim').style.display='none';
+  clearTimeout(waitTimer);document.getElementById('exclaim').style.display='none';
   let type=pilihIkan();
   let kg=type.minKg+Math.random()*(type.maxKg-type.minKg);
-  let harga=Math.round(kg*type.hargaPerKg);
-  ikanSemasa={nama:type.nama,emoji:type.emoji,kg:parseFloat(kg.toFixed(2)),harga:harga,xp:type.xp,warna:type.warna};
+  ikanSemasa={nama:type.nama,emoji:type.emoji,kg:parseFloat(kg.toFixed(2)),harga:Math.round(kg*type.hargaPerKg),xp:type.xp,warna:type.warna};
   if(fish3D){scene.remove(fish3D);fish3D=buildFish3D(type.warna);fish3D.visible=false;scene.add(fish3D);}
-  catchMeter=8;needlePos=50;needleVel=(Math.random()>0.5?1:-1)*0.7;taliNyawa=100;
-  safeWidth=getRod().safe;
-  safeLeft=(100-safeWidth)/2;
+  catchMeter=8;needlePos=50;needleVel=0.7;taliNyawa=100;
+  safeWidth=getRod().safe;safeLeft=(100-safeWidth)/2;
   document.getElementById('safeZone').style.left=safeLeft+'%';
   document.getElementById('safeZone').style.width=safeWidth+'%';
-  setStage('tarik');
-  setSpeech('TARIK! Tekan-tekan! Jaga safe hijau! 🎣');
-  addLog('🎣 Mula tarik ikan...');
+  setStage('tarik');setSpeech('TARIK! Jaga safe hijau! 🎣');
   if(tarikInterval)clearInterval(tarikInterval);
   tarikInterval=setInterval(updateTarik,45);
 }
@@ -472,9 +411,8 @@ function tapTarik(e){
   if(e)e.preventDefault();
   if(stage!='tarik')return;
   needleVel+=0.55;
-  let inSafe=needlePos>=safeLeft && needlePos<=safeLeft+safeWidth;
-  if(inSafe)catchMeter+=2.1;
-  else{catchMeter+=0.45;taliNyawa-=1.2;}
+  let inSafe=needlePos>=safeLeft&&needlePos<=safeLeft+safeWidth;
+  if(inSafe)catchMeter+=2.1;else{catchMeter+=0.45;taliNyawa-=1.2;}
   if(catchMeter>100)catchMeter=100;
   updateTarikUI();
 }
@@ -484,19 +422,15 @@ function updateTarik(){
   if(Math.random()<0.16)needleVel+=(Math.random()-0.5)*1.5;
   if(needlePos<0){needlePos=0;needleVel=Math.abs(needleVel)*0.5;}
   if(needlePos>100){needlePos=100;needleVel=-Math.abs(needleVel)*0.5;}
-  let inSafe=needlePos>=safeLeft && needlePos<=safeLeft+safeWidth;
+  let inSafe=needlePos>=safeLeft&&needlePos<=safeLeft+safeWidth;
   if(inSafe){catchMeter+=0.32;taliNyawa=Math.min(100,taliNyawa+0.12);}
   else{catchMeter-=0.42;taliNyawa-=0.85;}
   if(catchMeter<0)catchMeter=0;
   updateTarikUI();
   if(catchMeter>=100){clearInterval(tarikInterval);dapatIkan();}
   else if(taliNyawa<=0){
-    clearInterval(tarikInterval);
-    setSpeech('Tali putus! Ikan lari! 😭');
-    addLog('💥 Tali putus!');
-    alert('💥 TALI PUTUS!\n\nJarum lama dalam merah.');
-    if(fish3D)fish3D.visible=false;
-    resetToUmpan();
+    clearInterval(tarikInterval);setSpeech('Tali putus! 😭');alert('💥 TALI PUTUS!');
+    if(fish3D)fish3D.visible=false;resetToUmpan();
   }
 }
 function updateTarikUI(){
@@ -505,93 +439,60 @@ function updateTarikUI(){
   document.getElementById('catchPct').innerText=Math.round(catchMeter)+'%';
   document.getElementById('taliFill').style.width=taliNyawa+'%';
   document.getElementById('taliNyawa').innerText=Math.round(taliNyawa)+'%';
-  let inSafe=needlePos>=safeLeft && needlePos<=safeLeft+safeWidth;
+  let inSafe=needlePos>=safeLeft&&needlePos<=safeLeft+safeWidth;
   document.getElementById('tapBtn').style.background=inSafe?'linear-gradient(135deg,#00C853,#00FF88)':'linear-gradient(135deg,#FF0000,#FF4500)';
   document.getElementById('tapBtn').innerText=inSafe?'🟢 SAFE! TEKAN LAGI!':'🔴 BAHAYA! TEKAN CEPAT!';
 }
 function dapatIkan(){
-  totalIkan++;
-  let oldLevel=getLevel().nama;
-  xp+=ikanSemasa.xp;
-  if(getLevel().nama!==oldLevel){coin+=50;addLog('🎉 LEVEL UP! '+getLevel().nama+' +RM50');}
+  totalIkan++;let old=getLevel().nama;xp+=ikanSemasa.xp;
+  if(getLevel().nama!==old)coin+=50;
   document.getElementById('catchEmoji').innerText=ikanSemasa.emoji;
   document.getElementById('catchTitle').innerText='DAPAT '+ikanSemasa.nama.toUpperCase()+'!';
-  document.getElementById('catchDetail').innerHTML=ikanSemasa.emoji+' '+ikanSemasa.nama+'<br>⚖️ '+ikanSemasa.kg+' kg<br>💰 Harga Jual: RM'+ikanSemasa.harga+'<br>⭐ +'+ikanSemasa.xp+' XP';
+  document.getElementById('catchDetail').innerHTML=ikanSemasa.emoji+' '+ikanSemasa.nama+'<br>⚖️ '+ikanSemasa.kg+' kg<br>💰 RM'+ikanSemasa.harga+'<br>⭐ +'+ikanSemasa.xp+' XP';
   document.getElementById('catchOverlay').style.display='flex';
-  setSpeech('Dapat '+ikanSemasa.nama+'! '+ikanSemasa.emoji);
-  addLog('🐟 Dapat '+ikanSemasa.nama+' '+ikanSemasa.kg+'kg RM'+ikanSemasa.harga);
-  renderAll();
+  addLog('🐟 Dapat '+ikanSemasa.nama+' RM'+ikanSemasa.harga);renderAll();
 }
-function jualIkanTerus(){
-  coin+=ikanSemasa.harga;
-  addLog('💰 Jual '+ikanSemasa.nama+' +RM'+ikanSemasa.harga);
-  document.getElementById('catchOverlay').style.display='none';
-  if(fish3D)fish3D.visible=false;
-  resetToUmpan();renderAll();
-}
-function simpanIkan(){
-  begIkan.push(ikanSemasa);
-  addLog('🎒 Simpan '+ikanSemasa.nama+' dalam beg');
-  document.getElementById('catchOverlay').style.display='none';
-  if(fish3D)fish3D.visible=false;
-  resetToUmpan();renderAll();
-}
-function resetToUmpan(){
-  setStage('umpan');
-  catchMeter=0;taliNyawa=100;
-  setSpeech('Tekan PASANG UMPAN lagi 🎣');
-}
+function jualIkanTerus(){coin+=ikanSemasa.harga;document.getElementById('catchOverlay').style.display='none';if(fish3D)fish3D.visible=false;resetToUmpan();renderAll();}
+function simpanIkan(){begIkan.push(ikanSemasa);document.getElementById('catchOverlay').style.display='none';if(fish3D)fish3D.visible=false;resetToUmpan();renderAll();}
+function resetToUmpan(){setStage('umpan');catchMeter=0;taliNyawa=100;setSpeech('Tekan PASANG UMPAN lagi 🎣');}
 function jualSemua(){
   if(begIkan.length==0){alert('Beg kosong!');return;}
   let total=begIkan.reduce(function(s,f){return s+f.harga;},0);
-  coin+=total;
-  addLog('💰 Jual semua '+begIkan.length+' ikan +RM'+total);
-  alert('💰 Jual semua ikan!\nDapat RM'+total);
-  begIkan=[];renderAll();
+  coin+=total;alert('💰 Jual semua dapat RM'+total);begIkan=[];renderAll();
 }
 function beliRod(id){
   let r=rods.find(function(x){return x.id==id;});
-  let curIdx=rods.indexOf(getRod());let newIdx=rods.indexOf(r);
-  if(newIdx<=curIdx){rodId=id;renderAll();return;}
-  if(newIdx!=curIdx+1){alert('Beli ikut turutan dulu!');return;}
-  if(coin<r.harga){alert('Duit tak cukup! Kena RM'+r.harga);return;}
-  coin-=r.harga;rodId=id;
-  alert('🎉 Joran baru: '+r.nama);
-  addLog('🎣 Upgrade joran ke '+r.nama);
-  renderAll();
+  let cur=rods.indexOf(getRod()),neu=rods.indexOf(r);
+  if(neu<=cur){rodId=id;renderAll();return;}
+  if(neu!=cur+1){alert('Beli ikut turutan!');return;}
+  if(coin<r.harga){alert('Duit tak cukup!');return;}
+  coin-=r.harga;rodId=id;alert('🎉 Joran baru: '+r.nama);renderAll();
 }
 function renderAll(){
   document.getElementById('coin').innerText=coin;
   document.getElementById('totalIkan').innerText=totalIkan;
   document.getElementById('rodName').innerText=getRod().nama;
-  let lvl=getLevel();
-  document.getElementById('levelBadge').innerText=lvl.nama;
+  let lvl=getLevel();document.getElementById('levelBadge').innerText=lvl.nama;
   let next=levels[levels.indexOf(lvl)+1];let max=next?next.min:1000;let prev=lvl.min;
   document.getElementById('xpFill').style.width=Math.min(100,Math.round((xp-prev)/(max-prev)*100))+'%';
   document.getElementById('xpText').innerText=xp+' / '+max;
-  let begNilai=begIkan.reduce(function(s,f){return s+f.harga;},0);
-  document.getElementById('begNilai').innerText=begNilai;
-  let bh='';
-  if(begIkan.length==0)bh='<p style="color:#888">Beg kosong. Pergi mancing dulu!</p>';
-  else begIkan.forEach(function(f){
-    bh+='<div class="fishCard"><div><span style="font-size:28px">'+f.emoji+'</span> <b>'+f.nama+'</b><br><small>'+f.kg+' kg</small></div><b style="color:#00C853">RM'+f.harga+'</b></div>';
-  });
+  document.getElementById('begNilai').innerText=begIkan.reduce(function(s,f){return s+f.harga;},0);
+  let bh=begIkan.length==0?'<p style="color:#888">Beg kosong.</p>':'';
+  begIkan.forEach(function(f){bh+='<div class="fishCard"><div>'+f.emoji+' <b>'+f.nama+'</b> '+f.kg+'kg</div><b style="color:#00C853">RM'+f.harga+'</b></div>';});
   document.getElementById('begList').innerHTML=bh;
   let rh='';
   rods.forEach(function(r){
     let ada=rodId==r.id;
-    rh+='<div class="fishCard"><div>'+r.emoji+' <b>'+r.nama+'</b><br><small>'+r.desc+' | Safe '+r.safe+'%</small></div><button onclick="beliRod(\''+r.id+'\')" style="background:'+(ada?'#00C853':'#FF8C00')+';color:#fff">'+(ada?'✅ GUNA':'BELI RM'+r.harga)+'</button></div>';
+    rh+='<div class="fishCard"><div>'+r.emoji+' <b>'+r.nama+'</b><br><small>'+r.desc+'</small></div><button onclick="beliRod(\''+r.id+'\')" style="background:'+(ada?'#00C853':'#FF8C00')+';color:#fff">'+(ada?'✅ GUNA':'BELI RM'+r.harga)+'</button></div>';
   });
   document.getElementById('rodList').innerHTML=rh;
-  let fh='';
-  fishTypes.forEach(function(f){fh+='<div>'+f.emoji+' <b>'+f.nama+'</b> - '+f.minKg+'-'+f.maxKg+'kg | RM'+f.hargaPerKg+'/kg | XP '+f.xp+'</div>';});
+  let fh='';fishTypes.forEach(function(f){fh+='<div>'+f.emoji+' <b>'+f.nama+'</b> RM'+f.hargaPerKg+'/kg</div>';});
   document.getElementById('fishGuide').innerHTML=fh;
   saveLocal();
 }
 loadLocal();
 window.addEventListener('load',function(){init3D();});
-setStage('umpan');
-renderAll();
+setStage('umpan');renderAll();
 window.addEventListener('resize',function(){
   let wrap=document.getElementById('sceneWrap');
   if(camera&&renderer){camera.aspect=wrap.clientWidth/wrap.clientHeight;camera.updateProjectionMatrix();renderer.setSize(wrap.clientWidth,wrap.clientHeight);}
