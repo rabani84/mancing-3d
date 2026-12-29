@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MANCING 3D - Dark Malam Glowing!</title>
+<title>MANCING 3D - by Banie!</title>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
@@ -17,7 +17,7 @@ input{padding:14px;border-radius:12px;border:none;font-size:16px;width:100%;back
 .card{background:rgba(255,255,255,0.94);padding:14px;border-radius:18px;margin-top:10px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
 .top{background:linear-gradient(135deg,#1A1A3A,#0066CC);color:#fff;padding:14px;border-radius:18px;text-align:center;border:2px solid #FFD700}
 .badge{background:#fff;color:#0066CC;padding:5px 12px;border-radius:20px;display:inline-block;font-size:12px;margin:3px;font-weight:bold}
-#sceneWrap{position:relative;height:580px;border-radius:20px;overflow:hidden;border:3px solid #FFD700;box-shadow:0 0 25px rgba(255,215,0,0.4),0 8px 25px rgba(0,0,0,0.5);background:#0A0A2A}
+#sceneWrap{position:relative;height:580px;border-radius:20px;overflow:hidden;border:3px solid #FFD700;box-shadow:0 0 25px rgba(255,215,0,0.4);background:#0A0A2A}
 #gameCanvas{width:100%;height:100%;display:block;touch-action:none}
 .speech{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fff;padding:10px 18px;border-radius:18px;font-weight:bold;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:5;white-space:nowrap;max-width:94%}
 .rodBadge{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:5;background:rgba(0,0,0,0.7);color:#FFD700;padding:8px 14px;border-radius:14px;font-weight:bold;font-size:14px;border:2px solid #FFD700;white-space:nowrap}
@@ -59,7 +59,6 @@ body.loginMode{overflow:hidden;height:100vh}
 </style>
 </head>
 <body>
-
 <div id="loginScreen">
 <div style="font-size:60px">🎣🌙</div>
 <h1 style="color:#FFD700;text-shadow:2px 2px 0 #000;font-size:30px">MANCING 3D</h1>
@@ -73,11 +72,10 @@ body.loginMode{overflow:hidden;height:100vh}
 <p style="font-size:12px;color:#fff">Kawan masuk Channel yang SAMA, ranking sama!</p>
 <p id="loginError" style="color:#ffff00;font-weight:bold"></p>
 </div>
-
 <div id="selectScreen">
 <h1 style="margin:4px">🎣 PILIH JORAN 🌙</h1>
 <div style="text-align:center;font-size:13px;color:#fff">Hai <b id="selectName" style="color:#FFD700">-</b> | Channel: <b id="selectChannel" style="color:#FFD700">-</b> | 🪙 RM <b id="selectCoin" style="color:#FFD700">0</b> | <span id="modeLabel" style="background:#FFD700;color:#000;padding:2px 8px;border-radius:10px;font-size:11px">ONLINE</span> | <button onclick="logoutGame()" style="background:#555;color:#fff;padding:4px 10px;font-size:11px">LOGOUT</button></div>
-<p style="text-align:center;font-size:12px;color:#ccc;margin:8px 0">Tekan joran untuk pilih, tekan BELI kalau belum ada. Glowing lagi cantik dalam gelap!</p>
+<p style="text-align:center;font-size:12px;color:#ccc;margin:8px 0">Tekan joran untuk pilih, tekan BELI kalau belum ada.</p>
 <div id="rodSelectList"></div>
 <div class="card" style="border:2px solid #FFD700">
 <h3 style="margin:0">🏆 RANKING Channel Ni</h3>
@@ -86,7 +84,6 @@ body.loginMode{overflow:hidden;height:100vh}
 </div>
 <button id="enterGameBtn" onclick="enterGame()" style="background:linear-gradient(135deg,#FFD700,#FF8C00);color:#000;width:100%;padding:20px;font-size:20px;margin-top:10px;position:sticky;bottom:10px">🎣 MASUK GAME DENGAN <span id="enterRodName">Joran Glowing</span> ➡️</button>
 </div>
-
 <div id="gameScreen" class="hidden">
 <div id="catchOverlay">
 <div style="font-size:90px" id="catchEmoji">🐟</div>
@@ -97,17 +94,14 @@ body.loginMode{overflow:hidden;height:100vh}
 <button onclick="simpanIkan()" style="background:#0099FF;color:#fff;flex:1;padding:16px">🎒 SIMPAN</button>
 </div>
 </div>
-
 <h1>🎣 MANCING 3D 🌙</h1>
 <div style="text-align:center;font-size:13px">ID: <b id="gameName">-</b> | Channel: <b id="gameChannel">-</b> | <button id="darkToggleBtn" onclick="toggleDark()" class="dayBtn">☀️ TUKAR SIANG</button> <button onclick="backToSelect()" style="background:#FF8C00;color:#fff;padding:4px 10px;font-size:11px">🔄 TUKAR JORAN</button> | <button onclick="logoutGame()" style="background:#555;color:#fff;padding:4px 10px;font-size:11px">LOGOUT</button></div>
-
 <div class="top" style="margin-top:10px">
 <div style="font-size:26px;font-weight:bold">🪙 RM <span id="coin">500</span></div>
 <div><span class="badge" id="levelBadge">⭐ LEVEL 1</span> <span class="badge">🐟 Ikan: <span id="totalIkan">0</span></span> <span class="badge" id="rodBadgeTop">🎣 Joran +0</span></div>
 <div class="progressWrap" style="background:rgba(255,255,255,0.3)"><div id="xpFill" class="progressFill" style="background:linear-gradient(90deg,#FFD700,#FFA500);width:0%"></div></div>
 <div style="font-size:12px">XP: <span id="xpText">0 / 100</span> | Kelajuan: <b id="tapSpeedLabel">x1.0</b> | Special: <b id="specialCountLabel" style="color:#FFD700">0 ✨</b> | Total Jual: RM <b id="totalJualLabel">0</b> | <span id="modeText">🌙 Malam</span></div>
 </div>
-
 <div class="card" style="padding:8px;background:#111;border:2px solid #FFD700">
 <div id="sceneWrap">
 <div class="speech" id="speech">Tekan PASANG UMPAN dulu 🎣</div>
@@ -150,7 +144,6 @@ body.loginMode{overflow:hidden;height:100vh}
 </div>
 </div>
 </div>
-
 <div class="card" style="border:2px solid #FFD700;background:linear-gradient(180deg,#FFF8E7,#fff)">
 <h3 style="margin:0">✨ UPGRADE JORAN +0 → +12 <span id="upgradeRodName" style="font-size:13px;color:#0066CC"></span></h3>
 <div style="display:flex;gap:8px;margin-top:10px">
@@ -163,27 +156,22 @@ body.loginMode{overflow:hidden;height:100vh}
 <div style="background:#000;color:#FFD700;padding:12px;border-radius:12px;text-align:center;margin:10px 0" id="rodStats">Kelajuan Tekan: x1.0</div>
 <button id="upgradeBtn" onclick="upgradeRod()" style="background:linear-gradient(135deg,#FFD700,#FF8C00);color:#000;width:100%;padding:18px;font-size:18px">⬆️ UPGRADE KE +1 - RM300</button>
 </div>
-
 <div class="card" style="border:2px solid #00C853">
 <h3 style="margin:0">🎒 Beg Ikan <span style="float:right;font-size:13px">Nilai: RM<span id="begNilai">0</span></span></h3>
 <div id="begList"><p style="color:#888">Beg kosong.</p></div>
 <button onclick="jualSemua()" style="background:#00C853;color:#fff;width:100%;padding:16px;font-size:17px">💰 JUAL SEMUA IKAN</button>
 </div>
-
 <div class="card" style="border:2px solid #FF1493">
 <h3 style="margin:0">🏆 RANKING - Channel <span id="rankChannel">-</span></h3>
 <div id="rankListGame"><p style="color:#888;font-size:13px">Belum ada ranking...</p></div>
 </div>
-
 <div class="card">
 <h3 style="margin:0">🐟 Ikan Boleh Dapat - Biasa & Special ✨</h3>
 <div id="fishGuide" style="font-size:13px;line-height:1.9"></div>
 <p style="font-size:12px;color:#666">Berat random <b>3kg - 300kg</b>. Ikan Special glowing, susah tarik sikit tapi harga 4x - 8x ganda!</p>
 </div>
-
 <div class="card"><h3 style="margin:0">📜 Log</h3><div class="log" id="log"></div></div>
 </div>
-
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyARVZqeNCWWnjJUL_sm88y_pv3MWILn230",
@@ -240,11 +228,12 @@ function tapMultiplier(){return (1 + rodPlus*0.22) * getRodType().mult;}
 function getLevel(){let l=levels[0];levels.forEach(function(x){if(xp>=x.min)l=x;});return l;}
 function addLog(t){let el=document.getElementById('log');if(el)el.innerHTML='<div>'+t+'</div>'+el.innerHTML;}
 function saveGame(){
-  let data={coin:coin,xp:xp,totalIkan:totalIkan,begIkan:begIkan,totalJual:totalJual,totalKg:totalKg,totalTangkapKg:totalTangkapKg,specialCount:specialCount,ownedRods:ownedRods,selectedRod:selectedRod,rodPlus:rodPlus,pass:myPass,isNight:isNight};
-  try{localStorage.setItem('mancing3d_'+myChannel+'_'+myId,JSON.stringify(data));}catch(e){}
+  let saveData={coin:coin,xp:xp,totalIkan:totalIkan,begIkan:begIkan,totalJual:totalJual,totalKg:totalKg,totalTangkapKg:totalTangkapKg,specialCount:specialCount,ownedRods:ownedRods,selectedRod:selectedRod,rodPlus:rodPlus,pass:myPass,isNight:isNight};
+  try{localStorage.setItem('mancing3d_'+myChannel+'_'+myId,JSON.stringify(saveData));}catch(e){}
   if(db && myUid && !offlineMode){
     try{
-      db.ref('mancing_rooms/'+myChannel+'/accounts/'+myUid).set({nama:myId,pass:myPass,data:[STRIPPED]
+      let accountObj={nama:myId,pass:myPass,saved:saveData};
+      db.ref('mancing_rooms/'+myChannel+'/accounts/'+myUid).set(accountObj);
       db.ref('mancing_rooms/'+myChannel+'/ranking/'+myUid).set({nama:myId,coin:coin,totalJual:totalJual,totalIkan:totalIkan,totalKg:totalTangkapKg,specialCount:specialCount,xp:xp,rod:getRodType().nama,lastSeen:Date.now()});
     }catch(e){console.log('firebase save fail',e);}
   }
@@ -259,7 +248,6 @@ function loadLocalSave(){
   }catch(e){return false;}
 }
 function logoutGame(){saveGame();location.reload();}
-// === TUKAR SIANG / MALAM ===
 function toggleDark(){
   isNight=!isNight;
   applyDarkMode();
@@ -280,11 +268,9 @@ function applyDarkMode(){
     if(cloudsGroup)cloudsGroup.visible=!isNight;
     if(ambientLight)ambientLight.intensity=isNight?0.35:1.1;
     if(dirLight)dirLight.intensity=isNight?0.25:1.2;
-    if(glowRodMesh)glowRodMesh.material.emissiveIntensity=(0.35+effectivePlus()*0.1)*(isNight?2.0:1.0);
-    if(rodGroup && rodGroup.userData.glowMesh)rodGroup.userData.glowMesh.material.opacity=(0.22+effectivePlus()*0.04)*(isNight?2.2:1.0);
   }
   let wrap=document.getElementById('sceneWrap');
-  if(wrap)wrap.style.boxShadow=isNight?'0 0 25px rgba(255,215,0,0.4),0 8px 25px rgba(0,0,0,0.5)':'0 8px 25px rgba(0,0,0,0.2)';
+  if(wrap)wrap.style.boxShadow=isNight?'0 0 25px rgba(255,215,0,0.4)':'0 8px 25px rgba(0,0,0,0.2)';
 }
 function masukOffline(){
   myId=document.getElementById('loginId').value.trim()||'Pemancing';
@@ -329,7 +315,7 @@ function joinGame(){
     let acc=snap.val();
     if(acc){
       if(acc.pass!==myPass){document.getElementById('loginError').innerText='Password salah!';alert('Password salah!');return;}
-      let d=acc.data||{};
+      let d=acc.saved||acc.data||{};
       coin=d.coin!=null?d.coin:500;xp=d.xp||0;totalIkan=d.totalIkan||0;begIkan=d.begIkan||[];
       totalJual=d.totalJual||0;totalKg=d.totalKg||0;totalTangkapKg=d.totalTangkapKg||0;specialCount=d.specialCount||0;
       if(d.ownedRods)ownedRods=d.ownedRods;
@@ -354,7 +340,7 @@ function goToSelect(isSambung){
   document.getElementById('selectScreen').style.display='flex';
   document.getElementById('selectName').innerText=myId;
   document.getElementById('selectChannel').innerText=myChannel;
-  let ml=document.getElementById('modeLabel');if(ml){ml.innerText=offlineMode?'OFFLINE':'ONLINE - Firebase mancing-tr';ml.style.background=offlineMode?'#FF8C00':'#00C853';ml.style.color='#fff';}
+  let ml=document.getElementById('modeLabel');if(ml){ml.innerText=offlineMode?'OFFLINE':'ONLINE';ml.style.background=offlineMode?'#FF8C00':'#00C853';ml.style.color='#fff';}
   renderRodSelect();listenRanking();saveGame();
   if(isSambung)addLog('Selamat datang balik '+myId+'! Duit RM'+coin);
 }
@@ -486,7 +472,6 @@ function init3D(){
     renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setSize(wrap.clientWidth,wrap.clientHeight);renderer.setClearColor(isNight?0x0A0A2A:0x87CEEB,1);
     ambientLight=new THREE.AmbientLight(0xffffff,isNight?0.35:1.1);scene.add(ambientLight);
     dirLight=new THREE.DirectionalLight(0xffffff,isNight?0.25:1.2);dirLight.position.set(5,9,5);scene.add(dirLight);
-    // BINTANG - 100 bintang berkelip
     starsGroup=new THREE.Group();
     for(let i=0;i<100;i++){
       let s=new THREE.Mesh(new THREE.SphereGeometry(0.04+Math.random()*0.05,8,8),new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:0.5+Math.random()*0.5}));
@@ -495,15 +480,12 @@ function init3D(){
       starsGroup.add(s);
     }
     starsGroup.visible=isNight;scene.add(starsGroup);
-    // BULAN
     moonMesh=new THREE.Mesh(new THREE.SphereGeometry(0.9,24,24),new THREE.MeshBasicMaterial({color:0xFFFACD}));
     moonMesh.position.set(5,5.2,-11);moonMesh.visible=isNight;scene.add(moonMesh);
     let moonGlow=new THREE.Mesh(new THREE.SphereGeometry(1.35,24,24),new THREE.MeshBasicMaterial({color:0xFFFACD,transparent:true,opacity:0.18,blending:THREE.AdditiveBlending,depthWrite:false}));
     moonGlow.position.copy(moonMesh.position);moonGlow.visible=isNight;scene.add(moonGlow);moonMesh.userData.glow=moonGlow;
-    // MATAHARI siang
     sunMeshRef=new THREE.Mesh(new THREE.SphereGeometry(0.7,20,20),new THREE.MeshBasicMaterial({color:0xFFD700}));
     sunMeshRef.position.set(5,5.2,-11);sunMeshRef.visible=!isNight;scene.add(sunMeshRef);
-    // AWAN siang
     cloudsGroup=new THREE.Group();
     for(let i=0;i<6;i++){
       let cloud=new THREE.Group();
@@ -516,7 +498,7 @@ function init3D(){
     water=new THREE.Mesh(waterGeo,new THREE.MeshStandardMaterial({color:isNight?0x0A1A4A:0x0099DD,roughness:0.15,metalness:0.35}));
     water.rotation.x=-Math.PI/2;water.position.set(0,0,-8);scene.add(water);water.userData.original=waterGeo.attributes.position.array.slice();
     let island=new THREE.Mesh(new THREE.SphereGeometry(2.8,24,16),new THREE.MeshStandardMaterial({color:isNight?0x0A3A1A:0x32CD32}));
-    island.scale.set(1.7,0.32,1);island.position.set(-7,0.1,-12);scene.add(island);island.userData.isIsland=true;
+    island.scale.set(1.7,0.32,1);island.position.set(-7,0.1,-12);scene.add(island);
     let island2=island.clone();island2.position.set(7.5,0.1,-13);scene.add(island2);
     buildRodOnly();
     bobber=new THREE.Group();
