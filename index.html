@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MANCING 3D - FIXED!</title>
+<title>MANCING 3D - oleh Rabani</title>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial;margin:0;padding:10px;background:#87CEEB;color:#333;padding-bottom:30px}
-h1{text-align:center;font-size:24px;margin:8px;color:#0066CC;text-shadow:2px 2px 0 #fff}
+body{font-family:Arial;margin:0;padding:10px;background:#0A0A1A;color:#333;padding-bottom:30px}
+h1{text-align:center;font-size:24px;margin:8px;color:#FFD700;text-shadow:2px 2px 0 #000}
 button{padding:14px 10px;border:none;border-radius:16px;font-size:15px;font-weight:bold;cursor:pointer}
 button:active{transform:scale(0.96)}
 input{padding:14px;border-radius:12px;border:none;font-size:16px;width:100%;background:#fff;color:#000;margin-bottom:10px;text-align:center}
 .card{background:rgba(255,255,255,0.94);padding:14px;border-radius:18px;margin-top:10px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
-.top{background:linear-gradient(135deg,#0099FF,#0066CC);color:#fff;padding:14px;border-radius:18px;text-align:center}
+.top{background:linear-gradient(135deg,#1A1A3A,#0066CC);color:#fff;padding:14px;border-radius:18px;text-align:center;border:2px solid #FFD700}
 .badge{background:#fff;color:#0066CC;padding:5px 12px;border-radius:20px;display:inline-block;font-size:12px;margin:3px;font-weight:bold}
-#sceneWrap{position:relative;height:580px;border-radius:20px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 25px rgba(0,0,0,0.2);background:#87CEEB}
+#sceneWrap{position:relative;height:580px;border-radius:20px;overflow:hidden;border:3px solid #FFD700;box-shadow:0 0 25px rgba(255,215,0,0.4),0 8px 25px rgba(0,0,0,0.5);background:#0A0A2A}
 #gameCanvas{width:100%;height:100%;display:block;touch-action:none}
 .speech{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fff;padding:10px 18px;border-radius:18px;font-weight:bold;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:5;white-space:nowrap;max-width:94%}
 .rodBadge{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:5;background:rgba(0,0,0,0.7);color:#FFD700;padding:8px 14px;border-radius:14px;font-weight:bold;font-size:14px;border:2px solid #FFD700;white-space:nowrap}
@@ -45,43 +45,46 @@ input{padding:14px;border-radius:12px;border:none;font-size:16px;width:100%;back
 .upgradeBar{display:flex;gap:3px;margin:8px 0}
 .upgradeDot{flex:1;height:16px;border-radius:6px;background:#ddd;border:1px solid #fff}
 .upgradeDot.on{background:linear-gradient(90deg,#FFD700,#FF8C00);box-shadow:0 0 8px #FFD700}
-#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#0066CC,#00CCFF,#FFD700);z-index:100;display:flex;flex-direction:column;justify-content:center;padding:20px;text-align:center;overflow-y:auto}
-#selectScreen{position:fixed;inset:0;background:linear-gradient(180deg,#87CEEB,#E0F6FF);z-index:90;display:none;flex-direction:column;padding:14px;overflow-y:auto}
+#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#0A0A2A,#1A1A4A,#FFD700);z-index:100;display:flex;flex-direction:column;justify-content:center;padding:20px;text-align:center;overflow-y:auto}
+#selectScreen{position:fixed;inset:0;background:linear-gradient(180deg,#0A0A2A,#1A1A4A);z-index:90;display:none;flex-direction:column;padding:14px;overflow-y:auto}
+#selectScreen h1{color:#FFD700}
 .rodCard{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;border:3px solid transparent;box-shadow:0 4px 15px rgba(0,0,0,0.1);cursor:pointer}
 .rodCard.selected{border-color:#FFD700;box-shadow:0 0 0 3px #FFD700,0 8px 25px rgba(255,215,0,0.5)}
 .rodPreview{height:110px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;overflow:hidden}
 .rankRow{background:#fff;padding:10px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;border:2px solid transparent}
 .rankRow.me{border-color:#FFD700;background:#FFF8E7}
 body.loginMode{overflow:hidden;height:100vh}
+.nightBtn{background:linear-gradient(135deg,#1A1A3A,#4A0080);color:#FFD700;border:2px solid #FFD700;padding:8px 14px;font-size:13px}
+.dayBtn{background:linear-gradient(135deg,#FFD700,#FF8C00);color:#000;border:2px solid #fff;padding:8px 14px;font-size:13px}
 </style>
 </head>
 <body>
 
 <div id="loginScreen">
-<div style="font-size:60px">🎣</div>
-<h1 style="color:#fff;text-shadow:2px 2px 0 #000;font-size:30px">MANCING 3D</h1>
-<p style="color:#fff;font-weight:bold">Login • Pilih Joran • Ikan Glowing Special!</p>
-<div style="background:rgba(0,0,0,0.25);color:#fff;padding:8px;border-radius:12px;font-size:12px;margin-bottom:10px">🔥 Firebase: <b>mancing-tr</b> • FIXED - Confirm Boleh Masuk!</div>
+<div style="font-size:60px">🎣🌙</div>
+<h1 style="color:#FFD700;text-shadow:2px 2px 0 #000;font-size:30px">MANCING 3D</h1>
+<p style="color:#fff;font-weight:bold">Mancing Malam Glowing ✨ • Pilih Joran • Ikan Special!</p>
+<div style="background:rgba(0,0,0,0.4);color:#FFD700;padding:8px;border-radius:12px;font-size:12px;margin-bottom:10px">🌙 Mode Malam Baru! Glowing 2x Lagi Terang! | Firebase: <b>mancing-tr</b></div>
 <input id="loginId" placeholder="ID Awak - Cth: Rabani84">
 <input id="loginChannel" placeholder="Channel - Cth: TERENGGANU123">
 <input id="loginPass" type="password" placeholder="Password - Min 4 huruf">
-<button id="masukBtn" onclick="joinGame()" style="background:#000;color:#fff;width:100%;padding:16px;font-size:18px">🚀 MASUK GAME</button>
-<button onclick="masukOffline()" style="background:#FFD700;color:#000;width:100%;padding:14px;font-size:16px;margin-top:8px">⚡ MASUK OFFLINE - Terus Main Tanpa Firebase</button>
+<button id="masukBtn" onclick="joinGame()" style="background:#FFD700;color:#000;width:100%;padding:16px;font-size:18px">🚀 MASUK GAME</button>
+<button onclick="masukOffline()" style="background:#fff;color:#000;width:100%;padding:14px;font-size:16px;margin-top:8px">⚡ MASUK OFFLINE - Terus Main Tanpa Firebase</button>
 <p style="font-size:12px;color:#fff">Kawan masuk Channel yang SAMA, ranking sama!</p>
 <p id="loginError" style="color:#ffff00;font-weight:bold"></p>
 </div>
 
 <div id="selectScreen">
-<h1 style="margin:4px">🎣 PILIH JORAN</h1>
-<div style="text-align:center;font-size:13px">Hai <b id="selectName">-</b> | Channel: <b id="selectChannel">-</b> | 🪙 RM <b id="selectCoin">0</b> | <span id="modeLabel" style="background:#FFD700;color:#000;padding:2px 8px;border-radius:10px;font-size:11px">ONLINE</span> | <button onclick="logoutGame()" style="background:#555;color:#fff;padding:4px 10px;font-size:11px">LOGOUT</button></div>
-<p style="text-align:center;font-size:12px;color:#555;margin:8px 0">Tekan joran untuk pilih, tekan BELI kalau belum ada.</p>
+<h1 style="margin:4px">🎣 PILIH JORAN 🌙</h1>
+<div style="text-align:center;font-size:13px;color:#fff">Hai <b id="selectName" style="color:#FFD700">-</b> | Channel: <b id="selectChannel" style="color:#FFD700">-</b> | 🪙 RM <b id="selectCoin" style="color:#FFD700">0</b> | <span id="modeLabel" style="background:#FFD700;color:#000;padding:2px 8px;border-radius:10px;font-size:11px">ONLINE</span> | <button onclick="logoutGame()" style="background:#555;color:#fff;padding:4px 10px;font-size:11px">LOGOUT</button></div>
+<p style="text-align:center;font-size:12px;color:#ccc;margin:8px 0">Tekan joran untuk pilih, tekan BELI kalau belum ada. Glowing lagi cantik dalam gelap!</p>
 <div id="rodSelectList"></div>
 <div class="card" style="border:2px solid #FFD700">
 <h3 style="margin:0">🏆 RANKING Channel Ni</h3>
 <div id="rankListSelect"><p style="color:#888;font-size:13px">Belum ada ranking...</p></div>
 <button onclick="refreshRank()" style="background:#333;color:#fff;width:100%;margin-top:8px">🔄 REFRESH RANKING</button>
 </div>
-<button id="enterGameBtn" onclick="enterGame()" style="background:linear-gradient(135deg,#00C853,#00FF88);color:#fff;width:100%;padding:20px;font-size:20px;margin-top:10px;position:sticky;bottom:10px">🎣 MASUK GAME DENGAN <span id="enterRodName">Joran Glowing</span> ➡️</button>
+<button id="enterGameBtn" onclick="enterGame()" style="background:linear-gradient(135deg,#FFD700,#FF8C00);color:#000;width:100%;padding:20px;font-size:20px;margin-top:10px;position:sticky;bottom:10px">🎣 MASUK GAME DENGAN <span id="enterRodName">Joran Glowing</span> ➡️</button>
 </div>
 
 <div id="gameScreen" class="hidden">
@@ -95,17 +98,17 @@ body.loginMode{overflow:hidden;height:100vh}
 </div>
 </div>
 
-<h1>🎣 MANCING 3D 🎣</h1>
-<div style="text-align:center;font-size:13px">ID: <b id="gameName">-</b> | Channel: <b id="gameChannel">-</b> | <button onclick="backToSelect()" style="background:#FF8C00;color:#fff;padding:4px 10px;font-size:11px">🔄 TUKAR JORAN</button> | <button onclick="logoutGame()" style="background:#555;color:#fff;padding:4px 10px;font-size:11px">LOGOUT</button></div>
+<h1>🎣 MANCING 3D 🌙</h1>
+<div style="text-align:center;font-size:13px">ID: <b id="gameName">-</b> | Channel: <b id="gameChannel">-</b> | <button id="darkToggleBtn" onclick="toggleDark()" class="dayBtn">☀️ TUKAR SIANG</button> <button onclick="backToSelect()" style="background:#FF8C00;color:#fff;padding:4px 10px;font-size:11px">🔄 TUKAR JORAN</button> | <button onclick="logoutGame()" style="background:#555;color:#fff;padding:4px 10px;font-size:11px">LOGOUT</button></div>
 
 <div class="top" style="margin-top:10px">
 <div style="font-size:26px;font-weight:bold">🪙 RM <span id="coin">500</span></div>
 <div><span class="badge" id="levelBadge">⭐ LEVEL 1</span> <span class="badge">🐟 Ikan: <span id="totalIkan">0</span></span> <span class="badge" id="rodBadgeTop">🎣 Joran +0</span></div>
 <div class="progressWrap" style="background:rgba(255,255,255,0.3)"><div id="xpFill" class="progressFill" style="background:linear-gradient(90deg,#FFD700,#FFA500);width:0%"></div></div>
-<div style="font-size:12px">XP: <span id="xpText">0 / 100</span> | Kelajuan: <b id="tapSpeedLabel">x1.0</b> | Special: <b id="specialCountLabel" style="color:#FFD700">0 ✨</b> | Total Jual: RM <b id="totalJualLabel">0</b></div>
+<div style="font-size:12px">XP: <span id="xpText">0 / 100</span> | Kelajuan: <b id="tapSpeedLabel">x1.0</b> | Special: <b id="specialCountLabel" style="color:#FFD700">0 ✨</b> | Total Jual: RM <b id="totalJualLabel">0</b> | <span id="modeText">🌙 Malam</span></div>
 </div>
 
-<div class="card" style="padding:8px">
+<div class="card" style="padding:8px;background:#111;border:2px solid #FFD700">
 <div id="sceneWrap">
 <div class="speech" id="speech">Tekan PASANG UMPAN dulu 🎣</div>
 <div class="rodBadge" id="rodBadge">🎣 JORAN +0</div>
@@ -212,6 +215,7 @@ let ikanSemasa=null;
 let rodPlus=0;
 let previewPlus=null;
 let upgradeCosts=[300,500,800,1200,1800,2600,3800,5500,8000,12000,18000,28000];
+let isNight=true;
 let fishTypes=[
  {nama:'Ikan Bilis Gergasi',emoji:'🐟',hargaPerKg:25,rare:32,xp:10,warna:0xC0C0C0,special:false,glow:0,aura:0xFFFFFF},
  {nama:'Ikan Kembung',emoji:'🐠',hargaPerKg:30,rare:24,xp:15,warna:0x4682B4,special:false,glow:0.1,aura:0x4682B4},
@@ -236,11 +240,11 @@ function tapMultiplier(){return (1 + rodPlus*0.22) * getRodType().mult;}
 function getLevel(){let l=levels[0];levels.forEach(function(x){if(xp>=x.min)l=x;});return l;}
 function addLog(t){let el=document.getElementById('log');if(el)el.innerHTML='<div>'+t+'</div>'+el.innerHTML;}
 function saveGame(){
-  let data={coin:coin,xp:xp,totalIkan:totalIkan,begIkan:begIkan,totalJual:totalJual,totalKg:totalKg,totalTangkapKg:totalTangkapKg,specialCount:specialCount,ownedRods:ownedRods,selectedRod:selectedRod,rodPlus:rodPlus,pass:myPass};
+  let data={coin:coin,xp:xp,totalIkan:totalIkan,begIkan:begIkan,totalJual:totalJual,totalKg:totalKg,totalTangkapKg:totalTangkapKg,specialCount:specialCount,ownedRods:ownedRods,selectedRod:selectedRod,rodPlus:rodPlus,pass:myPass,isNight:isNight};
   try{localStorage.setItem('mancing3d_'+myChannel+'_'+myId,JSON.stringify(data));}catch(e){}
   if(db && myUid && !offlineMode){
     try{
-      db.ref('mancing_rooms/'+myChannel+'/accounts/'+myUid).set({nama:myId,pass:myPass,data:data});
+      db.ref('mancing_rooms/'+myChannel+'/accounts/'+myUid).set({nama:myId,pass:myPass,data:[STRIPPED]
       db.ref('mancing_rooms/'+myChannel+'/ranking/'+myUid).set({nama:myId,coin:coin,totalJual:totalJual,totalIkan:totalIkan,totalKg:totalTangkapKg,specialCount:specialCount,xp:xp,rod:getRodType().nama,lastSeen:Date.now()});
     }catch(e){console.log('firebase save fail',e);}
   }
@@ -250,18 +254,45 @@ function loadLocalSave(){
     let d=JSON.parse(localStorage.getItem('mancing3d_'+myChannel+'_'+myId)||'{}');
     if(d.coin!=null)coin=d.coin;if(d.xp!=null)xp=d.xp;if(d.totalIkan!=null)totalIkan=d.totalIkan;if(d.begIkan)begIkan=d.begIkan;
     if(d.totalJual!=null)totalJual=d.totalJual;if(d.totalKg!=null)totalKg=d.totalKg;if(d.totalTangkapKg!=null)totalTangkapKg=d.totalTangkapKg;if(d.specialCount!=null)specialCount=d.specialCount;
-    if(d.ownedRods)ownedRods=d.ownedRods;if(d.selectedRod)selectedRod=d.selectedRod;if(d.rodPlus!=null)rodPlus=d.rodPlus;
+    if(d.ownedRods)ownedRods=d.ownedRods;if(d.selectedRod)selectedRod=d.selectedRod;if(d.rodPlus!=null)rodPlus=d.rodPlus;if(d.isNight!=null)isNight=d.isNight;
     return true;
   }catch(e){return false;}
 }
 function logoutGame(){saveGame();location.reload();}
+// === TUKAR SIANG / MALAM ===
+function toggleDark(){
+  isNight=!isNight;
+  applyDarkMode();
+  saveGame();
+}
+function applyDarkMode(){
+  let btn=document.getElementById('darkToggleBtn');
+  let mt=document.getElementById('modeText');
+  if(btn){btn.innerText=isNight?'☀️ TUKAR SIANG':'🌙 TUKAR MALAM';btn.className=isNight?'dayBtn':'nightBtn';}
+  if(mt){mt.innerText=isNight?'🌙 Malam - Glowing 2x Terang!':'☀️ Siang';}
+  if(scene){
+    scene.background=new THREE.Color(isNight?0x0A0A2A:0x87CEEB);
+    if(renderer)renderer.setClearColor(isNight?0x0A0A2A:0x87CEEB,1);
+    if(water)water.material.color.setHex(isNight?0x0A1A4A:0x0099DD);
+    if(moonMesh)moonMesh.visible=isNight;
+    if(sunMeshRef) sunMeshRef.visible=!isNight;
+    if(starsGroup)starsGroup.visible=isNight;
+    if(cloudsGroup)cloudsGroup.visible=!isNight;
+    if(ambientLight)ambientLight.intensity=isNight?0.35:1.1;
+    if(dirLight)dirLight.intensity=isNight?0.25:1.2;
+    if(glowRodMesh)glowRodMesh.material.emissiveIntensity=(0.35+effectivePlus()*0.1)*(isNight?2.0:1.0);
+    if(rodGroup && rodGroup.userData.glowMesh)rodGroup.userData.glowMesh.material.opacity=(0.22+effectivePlus()*0.04)*(isNight?2.2:1.0);
+  }
+  let wrap=document.getElementById('sceneWrap');
+  if(wrap)wrap.style.boxShadow=isNight?'0 0 25px rgba(255,215,0,0.4),0 8px 25px rgba(0,0,0,0.5)':'0 8px 25px rgba(0,0,0,0.2)';
+}
 function masukOffline(){
   myId=document.getElementById('loginId').value.trim()||'Pemancing';
   myChannel=document.getElementById('loginChannel').value.trim().toUpperCase()||'TERENGGANU123';
   myPass=document.getElementById('loginPass').value.trim()||'1234';
   offlineMode=true;db=null;
   loadLocalSave();
-  alert('⚡ MASUK OFFLINE\nID: '+myId+'\nDuit & joran simpan kat phone ni je.');
+  alert('⚡ MASUK OFFLINE\nID: '+myId);
   goToSelect(false);
 }
 function joinGame(){
@@ -272,7 +303,7 @@ function joinGame(){
   if(!myChannel){document.getElementById('loginError').innerText='Isi Channel dulu!';return;}
   if(!myPass||myPass.length<4){document.getElementById('loginError').innerText='Password min 4 huruf!';return;}
   let btn=document.getElementById('masukBtn');btn.disabled=true;btn.innerText='⏳ TENGAH CHECK...';
-  document.getElementById('loginError').innerText='Tengah check akaun... (kalau 5 saat tak masuk, dia auto masuk offline)';
+  document.getElementById('loginError').innerText='Tengah check akaun...';
   let dahMasuk=false;
   let timeoutId=setTimeout(function(){
     if(dahMasuk)return; dahMasuk=true;
@@ -303,17 +334,17 @@ function joinGame(){
       totalJual=d.totalJual||0;totalKg=d.totalKg||0;totalTangkapKg=d.totalTangkapKg||0;specialCount=d.specialCount||0;
       if(d.ownedRods)ownedRods=d.ownedRods;
       if(d.selectedRod)selectedRod=d.selectedRod;
-      if(d.rodPlus!=null)rodPlus=d.rodPlus;
+      if(d.rodPlus!=null)rodPlus=d.rodPlus;if(d.isNight!=null)isNight=d.isNight;
       offlineMode=false; goToSelect(true);
     }else{
       if(!confirm('ID baru untuk '+myId+'?\nChannel: '+myChannel+'\nPassword: '+myPass)){document.getElementById('loginError').innerText='';return;}
-      coin=500;xp=0;totalIkan=0;begIkan=[];totalJual=0;totalKg=0;totalTangkapKg=0;specialCount=0;ownedRods=['glowing'];selectedRod='glowing';rodPlus=0;
+      coin=500;xp=0;totalIkan=0;begIkan=[];totalJual=0;totalKg=0;totalTangkapKg=0;specialCount=0;ownedRods=['glowing'];selectedRod='glowing';rodPlus=0;isNight=true;
       offlineMode=false; goToSelect(false);
     }
   }).catch(function(e){
     if(dahMasuk)return; dahMasuk=true; clearTimeout(timeoutId);
     btn.disabled=false;btn.innerText='🚀 MASUK GAME';
-    document.getElementById('loginError').innerText='Firebase error: '+e.message+' - Masuk offline dulu.';
+    document.getElementById('loginError').innerText='Firebase error: '+e.message;
     offlineMode=true;loadLocalSave();goToSelect(false);
   });
 }
@@ -323,7 +354,7 @@ function goToSelect(isSambung){
   document.getElementById('selectScreen').style.display='flex';
   document.getElementById('selectName').innerText=myId;
   document.getElementById('selectChannel').innerText=myChannel;
-  let ml=document.getElementById('modeLabel');if(ml){ml.innerText=offlineMode?'OFFLINE - Simpan Kat Phone':'ONLINE - Firebase mancing-tr';ml.style.background=offlineMode?'#FF8C00':'#00C853';ml.style.color='#fff';}
+  let ml=document.getElementById('modeLabel');if(ml){ml.innerText=offlineMode?'OFFLINE':'ONLINE - Firebase mancing-tr';ml.style.background=offlineMode?'#FF8C00':'#00C853';ml.style.color='#fff';}
   renderRodSelect();listenRanking();saveGame();
   if(isSambung)addLog('Selamat datang balik '+myId+'! Duit RM'+coin);
 }
@@ -390,6 +421,7 @@ function enterGame(){
   setStage('umpan');renderAll();
   if(!window._3dStarted){window._3dStarted=true;init3D();}
   else{refreshRodVisual();}
+  applyDarkMode();
   window.scrollTo(0,0);
 }
 function backToSelect(){
@@ -426,6 +458,7 @@ function testGlitter(p){
 }
 let scene,camera,renderer,water,rodGroup,rodTip,bobber,line,fish3D,clouds3D=[],glitterPoints,glitterMat,rodMats=[],auraMeshes=[],bigStar=null,glowRodMesh=null;
 let fishAuraMeshes=[],fishSparkles=null,fishGlowMesh=null,fishMatRef=null;
+let moonMesh=null,sunMeshRef=null,starsGroup=null,cloudsGroup=null,ambientLight=null,dirLight=null;
 let bobberTarget=new THREE.Vector3(0,0.25,-2.2);
 let isCasting=false,castAnim=0;
 let clock=new THREE.Clock();
@@ -446,36 +479,56 @@ function init3D(){
     starTexture=makeStarTexture();
     let wrap=document.getElementById('sceneWrap');
     let canvas=document.getElementById('gameCanvas');
-    scene=new THREE.Scene();scene.background=new THREE.Color(0x87CEEB);
+    scene=new THREE.Scene();scene.background=new THREE.Color(isNight?0x0A0A2A:0x87CEEB);
     camera=new THREE.PerspectiveCamera(58,wrap.clientWidth/wrap.clientHeight,0.1,100);
     camera.position.set(0,2.6,5.2);camera.lookAt(0,0.4,-2);
     renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setSize(wrap.clientWidth,wrap.clientHeight);renderer.setClearColor(0x87CEEB,1);
-    scene.add(new THREE.AmbientLight(0xffffff,1.1));
-    let sun=new THREE.DirectionalLight(0xffffff,1.2);sun.position.set(5,9,5);scene.add(sun);
-    let waterGeo=new THREE.PlaneGeometry(44,32,28,20);
-    water=new THREE.Mesh(waterGeo,new THREE.MeshStandardMaterial({color:0x0099DD,roughness:0.25,metalness:0.1}));
-    water.rotation.x=-Math.PI/2;water.position.set(0,0,-8);scene.add(water);water.userData.original=waterGeo.attributes.position.array.slice();
-    let island=new THREE.Mesh(new THREE.SphereGeometry(2.8,24,16),new THREE.MeshStandardMaterial({color:0x32CD32}));
-    island.scale.set(1.7,0.32,1);island.position.set(-7,0.1,-12);scene.add(island);
-    let island2=island.clone();island2.position.set(7.5,0.1,-13);scene.add(island2);
-    let sunMesh=new THREE.Mesh(new THREE.SphereGeometry(0.7,20,20),new THREE.MeshBasicMaterial({color:0xFFD700}));
-    sunMesh.position.set(5,5.2,-11);scene.add(sunMesh);
-    for(let i=0;i<6;i++){
-      let cloud=new THREE.Group();let mat=new THREE.MeshStandardMaterial({color:0xffffff});
-      for(let j=0;j<3;j++){let s=new THREE.Mesh(new THREE.SphereGeometry(0.5-j*0.07,16,16),mat);s.position.x=j*0.5-0.5;cloud.add(s);}
-      cloud.position.set(-7+i*2.8,4.8+Math.random()*0.8,-10);cloud.userData.speed=0.1+Math.random()*0.12;scene.add(cloud);clouds3D.push(cloud);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setSize(wrap.clientWidth,wrap.clientHeight);renderer.setClearColor(isNight?0x0A0A2A:0x87CEEB,1);
+    ambientLight=new THREE.AmbientLight(0xffffff,isNight?0.35:1.1);scene.add(ambientLight);
+    dirLight=new THREE.DirectionalLight(0xffffff,isNight?0.25:1.2);dirLight.position.set(5,9,5);scene.add(dirLight);
+    // BINTANG - 100 bintang berkelip
+    starsGroup=new THREE.Group();
+    for(let i=0;i<100;i++){
+      let s=new THREE.Mesh(new THREE.SphereGeometry(0.04+Math.random()*0.05,8,8),new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:0.5+Math.random()*0.5}));
+      s.position.set((Math.random()-0.5)*22,3+Math.random()*6,-9-Math.random()*3);
+      s.userData.phase=Math.random()*Math.PI*2;
+      starsGroup.add(s);
     }
+    starsGroup.visible=isNight;scene.add(starsGroup);
+    // BULAN
+    moonMesh=new THREE.Mesh(new THREE.SphereGeometry(0.9,24,24),new THREE.MeshBasicMaterial({color:0xFFFACD}));
+    moonMesh.position.set(5,5.2,-11);moonMesh.visible=isNight;scene.add(moonMesh);
+    let moonGlow=new THREE.Mesh(new THREE.SphereGeometry(1.35,24,24),new THREE.MeshBasicMaterial({color:0xFFFACD,transparent:true,opacity:0.18,blending:THREE.AdditiveBlending,depthWrite:false}));
+    moonGlow.position.copy(moonMesh.position);moonGlow.visible=isNight;scene.add(moonGlow);moonMesh.userData.glow=moonGlow;
+    // MATAHARI siang
+    sunMeshRef=new THREE.Mesh(new THREE.SphereGeometry(0.7,20,20),new THREE.MeshBasicMaterial({color:0xFFD700}));
+    sunMeshRef.position.set(5,5.2,-11);sunMeshRef.visible=!isNight;scene.add(sunMeshRef);
+    // AWAN siang
+    cloudsGroup=new THREE.Group();
+    for(let i=0;i<6;i++){
+      let cloud=new THREE.Group();
+      let mat=new THREE.MeshStandardMaterial({color:0xffffff});
+      for(let j=0;j<3;j++){let s=new THREE.Mesh(new THREE.SphereGeometry(0.5-j*0.07,16,16),mat);s.position.x=j*0.5-0.5;cloud.add(s);}
+      cloud.position.set(-7+i*2.8,4.8+Math.random()*0.8,-10);cloud.userData.speed=0.1+Math.random()*0.12;cloudsGroup.add(cloud);clouds3D.push(cloud);
+    }
+    cloudsGroup.visible=!isNight;scene.add(cloudsGroup);
+    let waterGeo=new THREE.PlaneGeometry(44,32,28,20);
+    water=new THREE.Mesh(waterGeo,new THREE.MeshStandardMaterial({color:isNight?0x0A1A4A:0x0099DD,roughness:0.15,metalness:0.35}));
+    water.rotation.x=-Math.PI/2;water.position.set(0,0,-8);scene.add(water);water.userData.original=waterGeo.attributes.position.array.slice();
+    let island=new THREE.Mesh(new THREE.SphereGeometry(2.8,24,16),new THREE.MeshStandardMaterial({color:isNight?0x0A3A1A:0x32CD32}));
+    island.scale.set(1.7,0.32,1);island.position.set(-7,0.1,-12);scene.add(island);island.userData.isIsland=true;
+    let island2=island.clone();island2.position.set(7.5,0.1,-13);scene.add(island2);
     buildRodOnly();
     bobber=new THREE.Group();
-    let bobTop=new THREE.Mesh(new THREE.SphereGeometry(0.18,18,18),new THREE.MeshStandardMaterial({color:0xFF0000,emissive:0x550000}));
+    let bobTop=new THREE.Mesh(new THREE.SphereGeometry(0.18,18,18),new THREE.MeshStandardMaterial({color:0xFF0000,emissive:0xFF0000,emissiveIntensity:isNight?0.8:0.2}));
     bobTop.scale.y=0.75;bobTop.position.y=0.06;bobber.add(bobTop);
-    let bobBot=new THREE.Mesh(new THREE.SphereGeometry(0.18,18,18),new THREE.MeshStandardMaterial({color:0xFFFFFF}));
+    let bobBot=new THREE.Mesh(new THREE.SphereGeometry(0.18,18,18),new THREE.MeshStandardMaterial({color:0xFFFFFF,emissive:0xFFFFFF,emissiveIntensity:isNight?0.3:0}));
     bobBot.scale.y=0.75;bobBot.position.y=-0.07;bobber.add(bobBot);
     bobber.position.set(0,1.1,0.5);scene.add(bobber);
-    line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xffffff}));
+    line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:isNight?0xFFD700:0xffffff}));
     scene.add(line);
     fish3D=buildFish3D(fishTypes[2]);fish3D.visible=false;scene.add(fish3D);
+    applyDarkMode();
     animate();
   }catch(e){console.log(e);}
 }
@@ -484,8 +537,8 @@ function buildRodOnly(){
   if(rodGroup){scene.remove(rodGroup);glitterPoints=null;auraMeshes=[];bigStar=null;glowRodMesh=null;}
   rodMats=[];rodGroup=new THREE.Group();
   let baseColor=rt.base, tipColor=rt.tip;
-  let glowIntensity=0.45+p*0.08;
-  let goldMat=new THREE.MeshStandardMaterial({color:0xFFD700,roughness:0.25,metalness:0.7,emissive:0xFFD700,emissiveIntensity:0.15+p*0.05});
+  let glowIntensity=(0.45+p*0.08)*(isNight?2.0:1.0);
+  let goldMat=new THREE.MeshStandardMaterial({color:0xFFD700,roughness:0.25,metalness:0.7,emissive:0xFFD700,emissiveIntensity:(0.15+p*0.05)*(isNight?1.8:1)});
   rodMats.push(goldMat);
   let darkMat=new THREE.MeshStandardMaterial({color:0x1A1A1A,roughness:0.5,metalness:0.3});
   let handle=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.85,0.22),goldMat);handle.position.y=0.42;rodGroup.add(handle);
@@ -494,9 +547,9 @@ function buildRodOnly(){
   let reelGroup=new THREE.Group();reelGroup.position.set(0.28,1.08,0);
   let reelBody=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.22,32),new THREE.MeshStandardMaterial({color:0x111111,metalness:0.8,roughness:0.3}));
   reelBody.rotation.x=Math.PI/2;reelGroup.add(reelBody);
-  let reelCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.26,24),new THREE.MeshStandardMaterial({color:0xFFD700,metalness:0.9,roughness:0.2,emissive:0xFFD700,emissiveIntensity:0.3+p*0.05}));
+  let reelCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.26,24),new THREE.MeshStandardMaterial({color:0xFFD700,metalness:0.9,roughness:0.2,emissive:0xFFD700,emissiveIntensity:(0.3+p*0.05)*(isNight?1.8:1)}));
   reelCenter.rotation.x=Math.PI/2;reelGroup.add(reelCenter);
-  let wingMat=new THREE.MeshStandardMaterial({color:rt.wing,emissive:rt.wing,emissiveIntensity:0.7,transparent:true,opacity:0.95,side:THREE.DoubleSide});
+  let wingMat=new THREE.MeshStandardMaterial({color:rt.wing,emissive:rt.wing,emissiveIntensity:isNight?1.4:0.7,transparent:true,opacity:0.95,side:THREE.DoubleSide});
   let wingGeo=new THREE.CircleGeometry(0.28,4);
   let wing1=new THREE.Mesh(wingGeo,wingMat);wing1.position.set(0.22,0.18,0.14);wing1.rotation.set(0,0,-0.6);wing1.scale.set(1,1.4,1);reelGroup.add(wing1);
   let wing2=new THREE.Mesh(wingGeo,wingMat);wing2.position.set(0.22,-0.18,0.14);wing2.rotation.set(0,0,0.6);wing2.scale.set(1,1.4,1);reelGroup.add(wing2);
@@ -507,7 +560,7 @@ function buildRodOnly(){
   let rodMat=new THREE.MeshStandardMaterial({color:baseColor,roughness:0.15,metalness:0.25,emissive:baseColor,emissiveIntensity:0.35+glowIntensity});
   rodMats.push(rodMat);
   let rodMesh=new THREE.Mesh(rodGeo,rodMat);rodMesh.position.y=0.95+rodHeight/2;rodGroup.add(rodMesh);glowRodMesh=rodMesh;
-  let glowMat=new THREE.MeshBasicMaterial({color:tipColor,transparent:true,opacity:0.22+glowIntensity*0.18,blending:THREE.AdditiveBlending,depthWrite:false});
+  let glowMat=new THREE.MeshBasicMaterial({color:tipColor,transparent:true,opacity:(0.22+glowIntensity*0.18)*(isNight?1.4:1),blending:THREE.AdditiveBlending,depthWrite:false});
   let glowMesh=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.18,rodHeight,16),glowMat);glowMesh.position.y=0.95+rodHeight/2;rodGroup.add(glowMesh);rodGroup.userData.glowMesh=glowMesh;
   let tipGlow=new THREE.Mesh(new THREE.SphereGeometry(0.06,16,16),new THREE.MeshBasicMaterial({color:tipColor}));tipGlow.position.y=0.95+rodHeight;rodGroup.add(tipGlow);rodGroup.userData.tipGlow=tipGlow;
   rodTip=new THREE.Object3D();rodTip.position.y=0.95+rodHeight;rodGroup.add(rodTip);
@@ -521,7 +574,7 @@ function buildRodOnly(){
     for(let i=0;i<=40;i++){let y=1.2+i*0.14;let ang=i*0.35+(a*Math.PI);let rad=0.22+Math.sin(i*0.25)*0.08;pts.push(new THREE.Vector3(Math.cos(ang)*rad,y,Math.sin(ang)*rad));}
     let curve=new THREE.CatmullRomCurve3(pts);
     let tubeGeo=new THREE.TubeGeometry(curve,60,0.045,8,false);
-    let tubeMat=new THREE.MeshBasicMaterial({color:rt.wing,transparent:true,opacity:0.22+p*0.03,blending:THREE.AdditiveBlending,depthWrite:false});
+    let tubeMat=new THREE.MeshBasicMaterial({color:rt.wing,transparent:true,opacity:(0.22+p*0.03)*(isNight?1.8:1),blending:THREE.AdditiveBlending,depthWrite:false});
     let tube=new THREE.Mesh(tubeGeo,tubeMat);tube.renderOrder=90;rodGroup.add(tube);auraMeshes.push(tube);
   }
   {
@@ -535,37 +588,37 @@ function buildRodOnly(){
       let c=palette[Math.floor(Math.random()*palette.length)];colors[i*3]=c[0];colors[i*3+1]=c[1];colors[i*3+2]=c[2];
     }
     geo.setAttribute('position',new THREE.BufferAttribute(positions,3));geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
-    glitterMat=new THREE.PointsMaterial({size:0.3+p*0.02,map:starTexture,vertexColors:true,transparent:true,opacity:0.95,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending});
+    glitterMat=new THREE.PointsMaterial({size:(0.3+p*0.02)*(isNight?1.4:1),map:starTexture,vertexColors:true,transparent:true,opacity:0.95,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending});
     glitterPoints=new THREE.Points(geo,glitterMat);glitterPoints.renderOrder=99;rodGroup.add(glitterPoints);
   }
   rodGroup.scale.set(1,1,1);rodGroup.position.set(-0.25,-1.55,1.4);rodGroup.rotation.set(-0.22,0,-0.18);scene.add(rodGroup);
 }
-function refreshRodVisual(){if(!scene)return;buildRodOnly();renderAll();}
+function refreshRodVisual(){if(!scene)return;buildRodOnly();applyDarkMode();renderAll();}
 function buildFish3D(f){
   let g=new THREE.Group();
   fishAuraMeshes=[];fishSparkles=null;fishGlowMesh=null;fishMatRef=null;
-  let isSpecial=f.special;let glow=f.glow||0;
+  let isSpecial=f.special;let glow=(f.glow||0)*(isNight?1.6:1);
   let mat=new THREE.MeshStandardMaterial({color:f.warna,roughness:0.3,metalness:0.35,emissive:f.warna,emissiveIntensity:glow});
   fishMatRef=mat;
   let bodyF=new THREE.Mesh(new THREE.SphereGeometry(0.5,24,20),mat);bodyF.scale.set(1.7,0.8,0.55);g.add(bodyF);
   let tailF=new THREE.Mesh(new THREE.ConeGeometry(0.38,0.65,4),mat);tailF.rotation.z=Math.PI/2;tailF.scale.z=0.28;tailF.position.x=-0.98;g.add(tailF);
-  let finMat=new THREE.MeshStandardMaterial({color:f.aura||f.warna,emissive:f.aura||f.warna,emissiveIntensity:isSpecial?1.2:0.2,transparent:true,opacity:isSpecial?0.95:0.7});
+  let finMat=new THREE.MeshStandardMaterial({color:f.aura||f.warna,emissive:f.aura||f.warna,emissiveIntensity:isSpecial?(isNight?2.0:1.2):0.2,transparent:true,opacity:isSpecial?0.95:0.7});
   let fin=new THREE.Mesh(new THREE.ConeGeometry(0.28,0.45,4),finMat);fin.position.set(0,0.48,0);fin.rotation.z=0.2;g.add(fin);
   let eye=new THREE.Mesh(new THREE.SphereGeometry(0.08,14,14),new THREE.MeshStandardMaterial({color:0x111111}));eye.position.set(0.58,0.14,0.24);g.add(eye);
   let eye2=eye.clone();eye2.position.z=-0.24;g.add(eye2);
   if(isSpecial){
-    let crown=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.22,0.18,5),new THREE.MeshStandardMaterial({color:0xFFD700,emissive:0xFFD700,emissiveIntensity:0.8,metalness:0.9}));
+    let crown=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.22,0.18,5),new THREE.MeshStandardMaterial({color:0xFFD700,emissive:0xFFD700,emissiveIntensity:isNight?1.6:0.8,metalness:0.9}));
     crown.position.set(0.15,0.52,0);g.add(crown);
     let star=new THREE.Sprite(new THREE.SpriteMaterial({map:starTexture,color:f.aura,transparent:true,opacity:1,depthTest:false}));
     star.scale.set(0.85,0.85,1);star.position.set(0,0.95,0.2);star.renderOrder=100;g.add(star);g.userData.bigStar=star;
   }
   if(glow>0){
-    let glowM=new THREE.MeshBasicMaterial({color:f.aura,transparent:true,opacity:0.14+glow*0.12,blending:THREE.AdditiveBlending,depthWrite:false});
+    let glowM=new THREE.MeshBasicMaterial({color:f.aura,transparent:true,opacity:(0.14+glow*0.12)*(isNight?1.4:1),blending:THREE.AdditiveBlending,depthWrite:false});
     let glowMesh=new THREE.Mesh(new THREE.SphereGeometry(0.62,20,16),glowM);glowMesh.scale.set(1.7,0.85,0.6);g.add(glowMesh);fishGlowMesh=glowMesh;
   }
   if(isSpecial){
     for(let a=0;a<2;a++){
-      let aura=new THREE.Mesh(new THREE.TorusGeometry(0.75+a*0.22,0.05,10,40),new THREE.MeshBasicMaterial({color:f.aura,transparent:true,opacity:0.85,blending:THREE.AdditiveBlending,depthWrite:false}));
+      let aura=new THREE.Mesh(new THREE.TorusGeometry(0.75+a*0.22,0.05,10,40),new THREE.MeshBasicMaterial({color:f.aura,transparent:true,opacity:isNight?1:0.85,blending:THREE.AdditiveBlending,depthWrite:false}));
       aura.rotation.x=Math.PI/2+(a*0.4);aura.renderOrder=95;g.add(aura);fishAuraMeshes.push(aura);
     }
     let count=28;let geo=new THREE.BufferGeometry();let positions=new Float32Array(count*3);let colors=new Float32Array(count*3);
@@ -580,14 +633,18 @@ function animate(){
   requestAnimationFrame(animate);
   let t=clock.getElapsedTime();let p=effectivePlus();
   if(water){let pos=water.geometry.attributes.position;let orig=water.userData.original;for(let i=0;i<pos.count;i++){let x=orig[i*3],y=orig[i*3+1];pos.setZ(i,Math.sin(x*0.7+t*2.0)*0.08+Math.cos(y*0.9+t*1.6)*0.07);}pos.needsUpdate=true;water.geometry.computeVertexNormals();}
-  clouds3D.forEach(function(c){c.position.x+=c.userData.speed*0.016;if(c.position.x>9)c.position.x=-9;});
+  if(starsGroup && starsGroup.visible){
+    starsGroup.children.forEach(function(s){let sc=1+Math.sin(t*3+s.userData.phase)*0.4;s.scale.set(sc,sc,sc);});
+  }
+  if(moonMesh && moonMesh.visible && moonMesh.userData.glow){let s=1+Math.sin(t*1.5)*0.08;moonMesh.userData.glow.scale.set(s,s,s);}
+  clouds3D.forEach(function(c){if(cloudsGroup && cloudsGroup.visible){c.position.x+=c.userData.speed*0.016;if(c.position.x>9)c.position.x=-9;}});
   if(rodGroup){
     if(p>=12 && rodMats[1]){let hue=(t*0.25)%1;rodMats[1].color.setHSL(hue,1,0.58);rodMats[1].emissive.setHSL(hue,1,0.45);}
     if(bigStar){let s=(1.25+p*0.06)*(1+Math.sin(t*5)*0.35);bigStar.scale.set(s,s,1);bigStar.material.opacity=0.75+Math.abs(Math.sin(t*5))*0.25;}
-    if(rodGroup.userData.glowMesh){rodGroup.userData.glowMesh.material.opacity=(0.22+p*0.04)*(1+Math.sin(t*4)*0.25);}
-    if(glowRodMesh){glowRodMesh.material.emissiveIntensity=(0.35+p*0.1)*(1+Math.sin(t*3)*0.15);}
+    if(rodGroup.userData.glowMesh){rodGroup.userData.glowMesh.material.opacity=(0.22+p*0.04)*(isNight?2.2:1)*(1+Math.sin(t*4)*0.25);}
+    if(glowRodMesh){glowRodMesh.material.emissiveIntensity=(0.35+p*0.1)*(isNight?2.0:1)*(1+Math.sin(t*3)*0.15);}
     auraMeshes.forEach(function(aura,idx){aura.rotation.y=t*(0.8+idx*0.4);aura.position.y=Math.sin(t*2+idx)*0.12;});
-    if(glitterPoints){glitterPoints.rotation.y=t*0.6;if(glitterMat)glitterMat.size=(0.3+p*0.02)*(1+Math.sin(t*6)*0.2);}
+    if(glitterPoints){glitterPoints.rotation.y=t*0.6;if(glitterMat)glitterMat.size=(0.3+p*0.02)*(isNight?1.4:1)*(1+Math.sin(t*6)*0.2);}
     if(rodGroup.userData.tipGlow){let s=1+Math.sin(t*6)*0.4;rodGroup.userData.tipGlow.scale.set(s,s,s);}
     if(rodGroup.userData.reel && stage=='tarik'){rodGroup.userData.reel.rotation.z+=0.3*tapMultiplier();}
     let baseRotX=-0.22, baseRotZ=-0.18;
@@ -602,8 +659,8 @@ function animate(){
     if(f.special){
       fishAuraMeshes.forEach(function(aura,idx){aura.rotation.z=t*(2+idx);aura.rotation.x=Math.PI/2+Math.sin(t*2+idx)*0.3;});
       if(fishSparkles){fishSparkles.rotation.y=t*2.2;fishSparkles.position.y=Math.sin(t*3)*0.08;}
-      if(fishGlowMesh){fishGlowMesh.material.opacity=(0.3+f.glow*0.1)*(1+Math.sin(t*5)*0.25);}
-      if(fishMatRef){if(f.nama=='Ikan Rainbow'){let hue=(t*0.6)%1;fishMatRef.color.setHSL(hue,1,0.55);fishMatRef.emissive.setHSL(hue,1,0.5);}else{fishMatRef.emissiveIntensity=f.glow*(1+Math.sin(t*4)*0.2);}}
+      if(fishGlowMesh){fishGlowMesh.material.opacity=(0.3+f.glow*0.1)*(isNight?1.5:1)*(1+Math.sin(t*5)*0.25);}
+      if(fishMatRef){if(f.nama=='Ikan Rainbow'){let hue=(t*0.6)%1;fishMatRef.color.setHSL(hue,1,0.55);fishMatRef.emissive.setHSL(hue,1,0.5);}else{fishMatRef.emissiveIntensity=f.glow*(isNight?1.6:1)*(1+Math.sin(t*4)*0.2);}}
       if(fish3D.userData.bigStar){let s=0.85*(1+Math.sin(t*6)*0.3);fish3D.userData.bigStar.scale.set(s,s,1);}
     }
   }
