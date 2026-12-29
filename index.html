@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MANCING 3D - Firebase Baru mancing-tr!</title>
+<title>MANCING 3D - FIXED!</title>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
@@ -61,18 +61,19 @@ body.loginMode{overflow:hidden;height:100vh}
 <div style="font-size:60px">🎣</div>
 <h1 style="color:#fff;text-shadow:2px 2px 0 #000;font-size:30px">MANCING 3D</h1>
 <p style="color:#fff;font-weight:bold">Login • Pilih Joran • Ikan Glowing Special!</p>
-<div style="background:rgba(0,0,0,0.25);color:#fff;padding:8px;border-radius:12px;font-size:12px;margin-bottom:10px">🔥 Firebase Baru: <b>mancing-tr</b> • Data Mancing Sahaja</div>
+<div style="background:rgba(0,0,0,0.25);color:#fff;padding:8px;border-radius:12px;font-size:12px;margin-bottom:10px">🔥 Firebase: <b>mancing-tr</b> • FIXED - Confirm Boleh Masuk!</div>
 <input id="loginId" placeholder="ID Awak - Cth: Rabani84">
 <input id="loginChannel" placeholder="Channel - Cth: TERENGGANU123">
 <input id="loginPass" type="password" placeholder="Password - Min 4 huruf">
-<button onclick="joinGame()" style="background:#000;color:#fff;width:100%;padding:16px;font-size:18px">🚀 MASUK GAME</button>
+<button id="masukBtn" onclick="joinGame()" style="background:#000;color:#fff;width:100%;padding:16px;font-size:18px">🚀 MASUK GAME</button>
+<button onclick="masukOffline()" style="background:#FFD700;color:#000;width:100%;padding:14px;font-size:16px;margin-top:8px">⚡ MASUK OFFLINE - Terus Main Tanpa Firebase</button>
 <p style="font-size:12px;color:#fff">Kawan masuk Channel yang SAMA, ranking sama!</p>
 <p id="loginError" style="color:#ffff00;font-weight:bold"></p>
 </div>
 
 <div id="selectScreen">
 <h1 style="margin:4px">🎣 PILIH JORAN</h1>
-<div style="text-align:center;font-size:13px">Hai <b id="selectName">-</b> | Channel: <b id="selectChannel">-</b> | 🪙 RM <b id="selectCoin">0</b> | <button onclick="logoutGame()" style="background:#555;color:#fff;padding:4px 10px;font-size:11px">LOGOUT</button></div>
+<div style="text-align:center;font-size:13px">Hai <b id="selectName">-</b> | Channel: <b id="selectChannel">-</b> | 🪙 RM <b id="selectCoin">0</b> | <span id="modeLabel" style="background:#FFD700;color:#000;padding:2px 8px;border-radius:10px;font-size:11px">ONLINE</span> | <button onclick="logoutGame()" style="background:#555;color:#fff;padding:4px 10px;font-size:11px">LOGOUT</button></div>
 <p style="text-align:center;font-size:12px;color:#555;margin:8px 0">Tekan joran untuk pilih, tekan BELI kalau belum ada.</p>
 <div id="rodSelectList"></div>
 <div class="card" style="border:2px solid #FFD700">
@@ -181,7 +182,6 @@ body.loginMode{overflow:hidden;height:100vh}
 </div>
 
 <script>
-// === FIREBASE BARU - mancing-tr - DARI AWAK ===
 const firebaseConfig = {
   apiKey: "AIzaSyARVZqeNCWWnjJUL_sm88y_pv3MWILn230",
   authDomain: "mancing-tr.firebaseapp.com",
@@ -200,7 +200,7 @@ let rodTypes=[
  {id:'biru',nama:'Joran Biru Galaxy',emoji:'🔵',harga:20000,base:0x00BFFF,tip:0x9370DB,wing:0x00BFFF,mult:2.2,desc:'Biru galaxy paling laju. Tekan +120% laju!',grad:'linear-gradient(135deg,#00BFFF,#9370DB)'}
 ];
 function getRodType(){return rodTypes.find(function(r){return r.id==selectedRod;})||rodTypes[0];}
-let myId='',myChannel='',myPass='',myUid='',db=null;
+let myId='',myChannel='',myPass='',myUid='',db=null,offlineMode=false;
 let coin=500,xp=0,totalIkan=0,begIkan=[],totalJual=0,totalKg=0,totalTangkapKg=0,specialCount=0;
 let ownedRods=['glowing'];
 let selectedRod='glowing';
@@ -236,14 +236,34 @@ function tapMultiplier(){return (1 + rodPlus*0.22) * getRodType().mult;}
 function getLevel(){let l=levels[0];levels.forEach(function(x){if(xp>=x.min)l=x;});return l;}
 function addLog(t){let el=document.getElementById('log');if(el)el.innerHTML='<div>'+t+'</div>'+el.innerHTML;}
 function saveGame(){
-  let data={coin:coin,xp:xp,totalIkan:totalIkan,begIkan:begIkan,totalJual:totalJual,totalKg:totalKg,totalTangkapKg:totalTangkapKg,specialCount:specialCount,ownedRods:ownedRods,selectedRod:selectedRod,rodPlus:rodPlus};
+  let data={coin:coin,xp:xp,totalIkan:totalIkan,begIkan:begIkan,totalJual:totalJual,totalKg:totalKg,totalTangkapKg:totalTangkapKg,specialCount:specialCount,ownedRods:ownedRods,selectedRod:selectedRod,rodPlus:rodPlus,pass:myPass};
   try{localStorage.setItem('mancing3d_'+myChannel+'_'+myId,JSON.stringify(data));}catch(e){}
-  if(db && myUid){
-    db.ref('mancing_rooms/'+myChannel+'/accounts/'+myUid).set({nama:myId,pass:myPass,data:[STRIPPED]
-    db.ref('mancing_rooms/'+myChannel+'/ranking/'+myUid).set({nama:myId,coin:coin,totalJual:totalJual,totalIkan:totalIkan,totalKg:totalTangkapKg,specialCount:specialCount,xp:xp,rod:getRodType().nama,lastSeen:Date.now()});
+  if(db && myUid && !offlineMode){
+    try{
+      db.ref('mancing_rooms/'+myChannel+'/accounts/'+myUid).set({nama:myId,pass:myPass,data:data});
+      db.ref('mancing_rooms/'+myChannel+'/ranking/'+myUid).set({nama:myId,coin:coin,totalJual:totalJual,totalIkan:totalIkan,totalKg:totalTangkapKg,specialCount:specialCount,xp:xp,rod:getRodType().nama,lastSeen:Date.now()});
+    }catch(e){console.log('firebase save fail',e);}
   }
 }
+function loadLocalSave(){
+  try{
+    let d=JSON.parse(localStorage.getItem('mancing3d_'+myChannel+'_'+myId)||'{}');
+    if(d.coin!=null)coin=d.coin;if(d.xp!=null)xp=d.xp;if(d.totalIkan!=null)totalIkan=d.totalIkan;if(d.begIkan)begIkan=d.begIkan;
+    if(d.totalJual!=null)totalJual=d.totalJual;if(d.totalKg!=null)totalKg=d.totalKg;if(d.totalTangkapKg!=null)totalTangkapKg=d.totalTangkapKg;if(d.specialCount!=null)specialCount=d.specialCount;
+    if(d.ownedRods)ownedRods=d.ownedRods;if(d.selectedRod)selectedRod=d.selectedRod;if(d.rodPlus!=null)rodPlus=d.rodPlus;
+    return true;
+  }catch(e){return false;}
+}
 function logoutGame(){saveGame();location.reload();}
+function masukOffline(){
+  myId=document.getElementById('loginId').value.trim()||'Pemancing';
+  myChannel=document.getElementById('loginChannel').value.trim().toUpperCase()||'TERENGGANU123';
+  myPass=document.getElementById('loginPass').value.trim()||'1234';
+  offlineMode=true;db=null;
+  loadLocalSave();
+  alert('⚡ MASUK OFFLINE\nID: '+myId+'\nDuit & joran simpan kat phone ni je.');
+  goToSelect(false);
+}
 function joinGame(){
   myId=document.getElementById('loginId').value.trim();
   myChannel=document.getElementById('loginChannel').value.trim().toUpperCase();
@@ -251,10 +271,30 @@ function joinGame(){
   if(!myId){document.getElementById('loginError').innerText='Isi ID dulu!';return;}
   if(!myChannel){document.getElementById('loginError').innerText='Isi Channel dulu!';return;}
   if(!myPass||myPass.length<4){document.getElementById('loginError').innerText='Password min 4 huruf!';return;}
-  document.getElementById('loginError').innerText='Tengah check akaun...';
-  try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();}catch(e){document.getElementById('loginError').innerText=e.message;return;}
+  let btn=document.getElementById('masukBtn');btn.disabled=true;btn.innerText='⏳ TENGAH CHECK...';
+  document.getElementById('loginError').innerText='Tengah check akaun... (kalau 5 saat tak masuk, dia auto masuk offline)';
+  let dahMasuk=false;
+  let timeoutId=setTimeout(function(){
+    if(dahMasuk)return; dahMasuk=true;
+    btn.disabled=false;btn.innerText='🚀 MASUK GAME';
+    document.getElementById('loginError').innerText='Firebase lambat. Masuk offline dulu ya!';
+    offlineMode=true;
+    myUid=myId.toLowerCase().replace(/[^a-z0-9]/g,'')+'_'+myChannel.toLowerCase();
+    loadLocalSave(); goToSelect(false);
+  },5000);
+  try{
+    if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+    db=firebase.database();
+  }catch(e){
+    clearTimeout(timeoutId); if(dahMasuk)return; dahMasuk=true;
+    btn.disabled=false;btn.innerText='🚀 MASUK GAME';
+    document.getElementById('loginError').innerText='Firebase error: '+e.message;
+    offlineMode=true;loadLocalSave();goToSelect(false);return;
+  }
   myUid=myId.toLowerCase().replace(/[^a-z0-9]/g,'')+'_'+myChannel.toLowerCase();
   db.ref('mancing_rooms/'+myChannel+'/accounts/'+myUid).once('value').then(function(snap){
+    if(dahMasuk)return; dahMasuk=true; clearTimeout(timeoutId);
+    btn.disabled=false;btn.innerText='🚀 MASUK GAME';
     let acc=snap.val();
     if(acc){
       if(acc.pass!==myPass){document.getElementById('loginError').innerText='Password salah!';alert('Password salah!');return;}
@@ -264,13 +304,18 @@ function joinGame(){
       if(d.ownedRods)ownedRods=d.ownedRods;
       if(d.selectedRod)selectedRod=d.selectedRod;
       if(d.rodPlus!=null)rodPlus=d.rodPlus;
-      goToSelect(true);
+      offlineMode=false; goToSelect(true);
     }else{
-      if(!confirm('ID baru untuk '+myId+'?\nChannel: '+myChannel+'\nPassword: '+myPass)){return;}
+      if(!confirm('ID baru untuk '+myId+'?\nChannel: '+myChannel+'\nPassword: '+myPass)){document.getElementById('loginError').innerText='';return;}
       coin=500;xp=0;totalIkan=0;begIkan=[];totalJual=0;totalKg=0;totalTangkapKg=0;specialCount=0;ownedRods=['glowing'];selectedRod='glowing';rodPlus=0;
-      goToSelect(false);
+      offlineMode=false; goToSelect(false);
     }
-  }).catch(function(e){document.getElementById('loginError').innerText='Firebase: '+e.message+' - Check Realtime Database dah buat ke belum!';});
+  }).catch(function(e){
+    if(dahMasuk)return; dahMasuk=true; clearTimeout(timeoutId);
+    btn.disabled=false;btn.innerText='🚀 MASUK GAME';
+    document.getElementById('loginError').innerText='Firebase error: '+e.message+' - Masuk offline dulu.';
+    offlineMode=true;loadLocalSave();goToSelect(false);
+  });
 }
 function goToSelect(isSambung){
   document.getElementById('loginScreen').style.display='none';
@@ -278,16 +323,22 @@ function goToSelect(isSambung){
   document.getElementById('selectScreen').style.display='flex';
   document.getElementById('selectName').innerText=myId;
   document.getElementById('selectChannel').innerText=myChannel;
+  let ml=document.getElementById('modeLabel');if(ml){ml.innerText=offlineMode?'OFFLINE - Simpan Kat Phone':'ONLINE - Firebase mancing-tr';ml.style.background=offlineMode?'#FF8C00':'#00C853';ml.style.color='#fff';}
   renderRodSelect();listenRanking();saveGame();
   if(isSambung)addLog('Selamat datang balik '+myId+'! Duit RM'+coin);
 }
 function listenRanking(){
-  if(!db)return;
-  db.ref('mancing_rooms/'+myChannel+'/ranking').on('value',function(snap){
-    let data=snap.val()||{};
-    let list=Object.values(data).sort(function(a,b){return (b.totalJual+b.coin)-(a.totalJual+a.coin);});
-    renderRanking(list);
-  });
+  if(!db || offlineMode){
+    renderRanking([{nama:myId,coin:coin,totalJual:totalJual,totalIkan:totalIkan,totalKg:totalTangkapKg,specialCount:specialCount,xp:xp,rod:getRodType().nama}]);
+    return;
+  }
+  try{
+    db.ref('mancing_rooms/'+myChannel+'/ranking').on('value',function(snap){
+      let data=snap.val()||{};
+      let list=Object.values(data).sort(function(a,b){return (b.totalJual+b.coin)-(a.totalJual+a.coin);});
+      renderRanking(list);
+    });
+  }catch(e){}
 }
 function renderRanking(list){
   let h='';
@@ -301,7 +352,7 @@ function renderRanking(list){
   let el2=document.getElementById('rankListGame');if(el2)el2.innerHTML=html;
   let rc=document.getElementById('rankChannel');if(rc)rc.innerText=myChannel;
 }
-function refreshRank(){if(db){db.ref('mancing_rooms/'+myChannel+'/ranking').once('value').then(function(s){let d=s.val()||{};let list=Object.values(d).sort(function(a,b){return (b.totalJual+b.coin)-(a.totalJual+a.coin);});renderRanking(list);});}}
+function refreshRank(){if(db && !offlineMode){db.ref('mancing_rooms/'+myChannel+'/ranking').once('value').then(function(s){let d=s.val()||{};let list=Object.values(d).sort(function(a,b){return (b.totalJual+b.coin)-(a.totalJual+a.coin);});renderRanking(list);});}else{renderRanking([{nama:myId,coin:coin,totalJual:totalJual,totalIkan:totalIkan,totalKg:totalTangkapKg,specialCount:specialCount,xp:xp,rod:getRodType().nama}]);}}
 function renderRodSelect(){
   document.getElementById('selectCoin').innerText=coin.toLocaleString();
   let el=document.getElementById('rodSelectList');let h='';
